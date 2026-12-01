@@ -4,7 +4,7 @@
 
 ## 1. Phạm vi và mốc mã nguồn
 
-HW05-AI kiểm thử hiệu năng REST API của EShop. Bản làm việc lấy từ commit [`85af3ba875c88283615e22cb108f13e2fccaf0e9`](https://github.com/ttbhanh/eshop-sut/tree/85af3ba875c88283615e22cb108f13e2fccaf0e9) trên nhánh `main` của `ttbhanh/eshop-sut`. Tài liệu SUT gồm [đặc tả API](../api_specification.md) và [hướng dẫn cài đặt](../setup_guide.md).
+HW05-AI kiểm thử hiệu năng REST API của EShop. Bản làm việc lấy từ commit [`85af3ba875c88283615e22cb108f13e2fccaf0e9`](https://github.com/ttbhanh/eshop-sut/tree/85af3ba875c88283615e22cb108f13e2fccaf0e9) trên nhánh `main` của `ttbhanh/eshop-sut`. Tài liệu SUT gồm [đặc tả API](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/api_specification.md) và [hướng dẫn cài đặt](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/setup_guide.md).
 
 Load, Stress, Spike và Endurance dùng cùng workflow trên JMeter. Luồng gồm login, danh sách hoặc tìm kiếm, chi tiết sản phẩm, thêm giỏ và checkout. [Bảng endpoint, cấu hình máy và kết quả smoke](Environment.md)
 
@@ -19,7 +19,7 @@ Load, Stress, Spike và Endurance dùng cùng workflow trên JMeter. Luồng g�
 | Endurance | Duy trì tải 10–15 phút và báo cáo ngưỡng có số liệu đo. |
 | Demo và issue | Demo unlisted từ 6 phút, có công cụ và resource monitor cùng khung hình, với lời thuyết minh tiếng Việt của sinh viên. Issue thực tế có ảnh bằng chứng. |
 
-T01 kiểm chứng năm endpoint trên bản sao backend `85af3ba` tại `http://127.0.0.1:3000`. Cả năm request chính và lượt tìm kiếm `Galaxy` đều trả HTTP 200. Đối chiếu code FR-02 với đặc tả cho thấy sai lệch về số lần đăng nhập sai và thời hạn khóa. Smoke kiểm tra trạng thái khóa đặt sẵn, đăng nhập sau khi hết hạn và hai cách reset. [Môi trường và workflow](Environment.md) · [Bằng chứng smoke T01](evidence/t01-smoke.json)
+T01 kiểm chứng năm endpoint trên bản sao backend `85af3ba` tại `http://127.0.0.1:3000`. Cả năm request chính và lượt tìm kiếm `Galaxy` đều trả HTTP 200. Đối chiếu code FR-02 với đặc tả cho thấy sai lệch về số lần đăng nhập sai và thời hạn khóa, đã tái hiện bằng runtime ngày 02/12/2026 (mục 2, Bug report). Smoke kiểm tra trạng thái khóa đặt sẵn, đăng nhập sau khi hết hạn và hai cách reset. [Môi trường và workflow](Environment.md) · [Bằng chứng smoke T01](evidence/t01-smoke.json)
 
 T02 tạo Load plan trên JMeter 5.6.3 và Temurin 17, với mức khởi đầu 6 VU, ramp-up 30 giây, tổng 150 giây và think-time 1–2 giây. Plan đọc ba CSV bằng CSV Data Set Config và cấp một tài khoản mới cho mỗi vòng. Credentials mặc định lấy từ repo sau khi đăng ký tài khoản thử. Sau lỗi sample, VU chạy vòng mới. Khi hết dòng credentials, VU dừng theo cấu hình EOF.
 
@@ -43,11 +43,47 @@ Load chỉ dùng 6 VU với think-time 1–2 giây. Stress và Spike dùng think
 
 Dashboard mỗi lượt được sinh từ JTL tương ứng. Số mẫu, RPS, p95 và tỷ lệ lỗi được tính lại và đối chiếu theo label. SQLite khớp từng checkout của ba lượt trong bộ nộp. Load chạy lại một lần và Stress chạy lại hai lần để bổ sung ảnh. Lịch sử và ảnh trong báo cáo ghi đúng lượt. CSV CPU/RAM là nguồn số đo tài nguyên dùng cho phân tích. [JTL, dashboard và ảnh giám sát](T04_Execution.md)
 
-Cả ba lượt kết thúc đúng lịch với 0 lỗi, nên không có nháp Issue mới từ T04. T04 dùng credentials hợp lệ và không kiểm lại hành vi khóa tài khoản FR-02 khi nhập sai. [Kết quả đối chiếu và giới hạn](T04_Execution.md)
+Cả ba lượt kết thúc đúng lịch với 0 lỗi, nên không có performance issue từ T04. T04 dùng credentials hợp lệ và không kích hoạt khóa tài khoản FR-02. [Kết quả đối chiếu và giới hạn](T04_Execution.md)
+
+### Report view
+
+Mỗi plan dùng một listener riêng. Ba ảnh dưới đây kết xuất từ chính listener lưu trong plan, nạp JTL đã nộp bằng JMeter 5.6.3.
+
+![Load, Summary Report](evidence/t04/ReportView_Load_SummaryReport.png)
+
+![Stress, Aggregate Report](evidence/t04/ReportView_Stress_AggregateReport.png)
+
+![Spike, Response Time Graph với khoảng gộp 5 giây](evidence/t04/ReportView_Spike_ResponseTimeGraph.png)
+
+### Cấu hình phần cứng và ảnh giám sát
+
+| Hạng mục | Giá trị |
+| --- | --- |
+| Hostname | `GOYOONJUNG` |
+| Máy | Dell G15 5520 |
+| CPU | Intel Core i7-12700H, 14 lõi, 20 bộ xử lý logic |
+| RAM | 16 GB (15,69 GiB theo Windows) |
+| Hệ điều hành | Windows 11 Home 64-bit, build 26300 |
+
+![dxdiag trên máy đo](evidence/t04/hardware_dxdiag_20261130_102029Z.png)
+
+Ảnh terminal JMeter cùng Task Manager theo PID của Node, mỗi scenario một mốc. [Đủ bộ ảnh và mốc giờ](T04_Execution.md)
+
+![Load ở 6 VU](evidence/t04/Load_peak_20261119_011355.png)
+
+![Stress ở 144 VU](evidence/t04/Stress_144VU_20261119_015725.png)
+
+![Spike ở đỉnh 144 VU](evidence/t04/Spike_peak_20261119_013949.png)
+
+### Bug report
+
+Tái hiện FR-02 trên backend `85af3ba` mới khởi động với SQLite sạch. Mỗi lần nhập sai tăng `login_attempts` thêm 2. Sau lần sai thứ hai, mật khẩu đúng trả 403. Ở giây 36 và 179 vẫn trả 403, đến giây 183 trả 200. Đặc tả yêu cầu tăng 1, khóa từ lần sai thứ ba và khóa 30 giây. Sai lệch này ảnh hưởng thiết kế tải, vì mọi fixture nhập sai hai lần sẽ bị loại khỏi lượt đo trong 180 giây. Plan cấp một tài khoản cho mỗi vòng để tránh trạng thái đó. [Bug report](evidence/issue/FR02_Issue.md) · [Dữ liệu](evidence/issue/fr02-repro.json) · [Script](evidence/issue/fr02_repro.py)
+
+![Terminal tái hiện FR-02](evidence/issue/fr02_repro_terminal.png)
 
 ### Kết quả Endurance T05
 
-Ngày 19/11/2026, Endurance chạy trên máy `GOYOONJUNG` với **32 VU**, ramp-up 20 giây, think-time 1–2 giây và pha giữ tải 15 phút. Hai pilot đầu dừng theo ngưỡng RAM khả dụng. Sau khi Vỹ giải phóng RAM, pilot thứ ba hoàn tất 110 giây. Lượt chính dùng backend mới với SQLite sạch và 7.500 tài khoản thử đăng ký lại. [Quy trình và lịch sử pilot](T05_Endurance.md)
+Ngày 19/11/2026, Endurance chạy trên máy `GOYOONJUNG` với **32 VU**, ramp-up 20 giây, think-time 1–2 giây và pha giữ tải 15 phút. Hai pilot đầu dừng theo ngưỡng RAM khả dụng. Sau khi tôi giải phóng RAM, pilot thứ ba hoàn tất 110 giây. Lượt chính dùng backend mới với SQLite sạch và 7.500 tài khoản thử đăng ký lại. [Quy trình và lịch sử pilot](T05_Endurance.md)
 
 Mức RPS bền vững quan sát được là **21,26 req/s ở 32 VU trong 15 phút**. Cửa sổ 3 phút cao nhất đạt 21,32 req/s. Toàn lượt gồm ramp-up có **19.333 request, 0 lỗi**, khớp dashboard và 3.858 đơn trong SQLite. `PRAGMA quick_check` trả `ok`. Working set Node cao nhất **64,21 MiB**. Độ dốc working set là **+0,02 MiB/phút trong 12 phút cuối**, thấp hơn ngưỡng 2 MiB/phút. Độ dốc toàn 15 phút là +0,18 MiB/phút để tham khảo. RAM khả dụng thấp nhất là 4.013 MiB. [JTL](results/23120410_Endurance_20261119.jtl) · [Dashboard](results/23120410_Endurance_20261119/index.html) · [CSV CPU/RAM](results/23120410_Endurance_20261119_resources.csv)
 
@@ -88,8 +124,52 @@ Agent Skill được rút ra sau khi hoàn tất các lượt đo chính, từ q
 
 T07B dùng đường dẫn skill tường minh để chạy smoke local **2 VU trong 30 giây** qua login, search, detail, cart và checkout. Lượt chạy ghi **35 sample, 1,32 req/s, p95 gộp 13,80 ms và 0 lỗi**, với **6 checkout** khớp SQLite theo mã đơn và người dùng. Analyzer tái tính khớp dashboard của smoke và bốn lượt đã lưu ở T04/T05. Comparator trả WARN khi đầu vào là một lượt smoke khác profile Load T04. Các nhánh PASS, WARN và FAIL cũng được kiểm bằng JSON tổng hợp. [Lệnh chạy và đối chiếu](evidence/t07/skill-run/Run.md)
 
-Phần phát tải qua wrapper mới giới hạn ở smoke Load. Stress, Spike và Endurance được kiểm ở bước đọc JTL lưu sẵn. Baseline năm lượt trên runner mục tiêu, chạy CI và tự nhận diện skill ở chat mới chưa được kiểm. Kịch bản quay đã chuẩn bị, video chờ sinh viên thực hiện. [Kịch bản quay](skills/eshop-perf-testing/DEMO.md)
+Phần kiểm chứng T07B qua wrapper của skill phát tải smoke Load. Stress, Spike và Endurance được đối chiếu từ JTL lưu sẵn ở bước này. Baseline năm lượt trên runner mục tiêu, chạy CI và tự nhận diện skill khi không nêu đường dẫn chưa được kiểm. [Runbook hai video](demo/README.md)
+
+Lượt quay Video 2 ngày 01/12/2026 dùng chat Codex mới và đường dẫn skill tường minh. Agent dựng backend sạch, cấp 16 tài khoản, chạy smoke 2 VU trong 30 giây và tự đối chiếu. Kết quả có **35 sample, 1,32 req/s, p95 gộp 17,00 ms, 0 lỗi và 6 checkout** khớp SQLite. Comparator trả WARN vì mới có một lượt và khác profile. [Analyzer](evidence/t07/video2-run/analysis.txt) · [Đối chiếu](evidence/t07/video2-run/verification.json) · [So baseline](evidence/t07/video2-run/baseline-check.txt)
+
+## 6. Video demo
+
+| Video | Link YouTube unlisted |
+| --- | --- |
+| Video 1 – Task 1 | [https://youtu.be/5QoFFSI82P0](https://youtu.be/5QoFFSI82P0) (6 phút 19 giây) |
+| Video 2 – Agent Skill | [https://youtu.be/6lYtei63SjQ](https://youtu.be/6lYtei63SjQ) (4 phút 58 giây) |
+
+Ba lượt trong Video 1 chạy live ngày 30/11/2026 và dùng để minh họa. Số liệu chính thức của bài là bộ T04. Phần chờ khi phát tải đã được rút ngắn lúc dựng.
+
+| Lượt trong Video 1 | Request | RPS | p95 (ms) | Lỗi | Đơn khớp SQLite |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Load | 542 | 3,68 | 9 | 0 | 106 |
+| Stress | 20.218 | 169,91 | 10 | 0 | 3.986 |
+| Spike | 7.792 | 52,35 | 12 | 0 | 1.499 |
 
 ## Phụ lục AI
 
-Các lượt trao đổi với OpenAI Codex được ghi trong [Prompt Log](ai/PromptLog.md). [AI Audit Report](ai/AI_Audit_Report.md) dùng để đánh giá các sản phẩm trong bộ nộp. Vỹ tự viết phần nhận xét trong [AI Critique](ai/AI_Critique.md).
+### AI Critique
+
+AI dựng plan JMeter nhanh và tính số liệu khá chuẩn, nhưng nhiều lần chọn sai điều cần đo. Bản Load đầu đặt `stopthread` khi có lỗi, nên VU sẽ giảm dần và tải thực tế thấp hơn cấu hình. Pilot đầu chạy trên Java 25 thoát mã 0 dù JTL không có mẫu HTTP nào. Ở Stress và Spike, AI chọn trần 24 và 18 VU rồi tắt listener, chưa có số đo chứng minh mức đó tạo áp lực. Khi thăm dò lại, 144 VU với think-time 300–600 ms đạt 304,45 request/giây mà vẫn chưa thấy điểm bão hòa.
+
+Phần phân tích log cho thấy một kiểu thiên lệch khác. AI kết luận Spike hồi phục sau khoảng 6 giây dựa trên p95 gộp. Tách theo label, Search ở cửa sổ đó là 4 ms, vượt ngưỡng 3,6 ms, và mốc xác nhận theo từng label là 35 giây. AI cũng đề xuất rút ngắn transaction Checkout, trong khi route chỉ chạy một lệnh INSERT.
+
+AI bỏ sót vì nó kiểm cú pháp và mã thoát trước khi kiểm dữ liệu sinh ra. Nó suy từ mẫu thiết kế phổ biến thay vì đọc mã SUT, và chỉ thấy JTL mà không thấy RAM của máy dùng chung. Prompt ban đầu cũng chưa nêu tiêu chí hồi phục theo từng label.
+
+Nguyên tắc tôi rút ra là mỗi kết luận phải truy về được raw log, đối chiếu với SQLite và mã nguồn. Tôi cần yêu cầu số đo thăm dò trước khi duyệt tham số, tách số liệu theo label và pha, và ghi rõ giới hạn khi bằng chứng chưa đủ.
+
+### Mandatory Disclosure
+
+I use AI tools for the following tasks,
+
+- Đọc đề, đối chiếu yêu cầu và chuẩn bị cấu trúc bộ nộp HW05 (T00).
+- Đối chiếu đặc tả, xác định workflow, kiểm thử smoke và ghi cấu hình môi trường (T01).
+- Thiết kế và hiệu chỉnh các plan JMeter cho Load, Stress và Spike (T02–T03).
+- Tạo CSV dữ liệu tổng hợp và script đăng ký tài khoản thử (T02–T03).
+- Thiết kế và chạy Endurance ở 32 VU, xác định ngưỡng ổn định từ 15 phút giữ tải (T05).
+- Chạy pilot, thăm dò và các lượt đo chính bằng JMeter CLI (T02–T05).
+- Tạo dashboard, thu CPU/RAM, tính lại số liệu JTL và đối chiếu đơn trong SQLite (T04–T05).
+- Phân tích hai JTL ở chat riêng, rồi tính lại chỉ số và kiểm đề xuất tối ưu theo mã SUT (T06).
+- Đề xuất luồng continuous performance testing, tính biên độ p95 từ các lượt local và vẽ sơ đồ để in A4 (T07A).
+- Đóng gói Agent Skill, viết script chạy và đọc JTL, kiểm chứng workflow bằng smoke local và soạn kịch bản quay demo (T07B).
+- Soạn và sửa tài liệu kiểm thử, báo cáo và hồ sơ AI theo review (T00–T07B).
+- Hoàn thiện bộ nộp, tái hiện FR-02, kết xuất report view, dựng nháp AI Critique từ Prompt Log và xuất PDF (T08).
+
+Các lượt trao đổi với OpenAI Codex ở T00–T07B được ghi trong [Prompt Log](ai/PromptLog.md). Đánh giá từng sản phẩm nằm trong [AI Audit Report](ai/AI_Audit_Report.md), khai báo và cam đoan trong [AI Disclosure](ai/AI_Disclosure.md) và [Privacy Checklist](ai/AI_Privacy_Checklist.md).

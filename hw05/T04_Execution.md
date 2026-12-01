@@ -2,7 +2,7 @@
 
 ## Môi trường
 
-- Hostname của máy đo là `GOYOONJUNG`, khớp với [Environment.md](Environment.md). Ảnh cấu hình được chụp lúc 22:25:38 ngày 18/11/2026 (UTC+7) bằng dxdiag. Máy Dell G15 5520, Intel Core i7-12700H, 20 luồng logic, RAM 16 GB. [Ảnh cấu hình](evidence/t04/hardware_dxdiag_20261118_152538Z.jpg) · [Mốc giờ chụp](evidence/t04/hardware-capture.json)
+- Hostname của máy đo là `GOYOONJUNG`, khớp với [Environment.md](Environment.md). Ảnh cấu hình được chụp tay lúc 17:20:29 ngày 30/11/2026 (UTC+7) bằng dxdiag, thay ảnh cũ bị vỡ. Máy Dell G15 5520, Intel Core i7-12700H, 20 luồng logic, RAM 16 GB. [Ảnh cấu hình](evidence/t04/hardware_dxdiag_20261130_102029Z.png) · [Mốc giờ chụp](evidence/t04/hardware-capture.json)
 - Node và JMeter dùng chung máy. Backend sử dụng SQLite và giỏ hàng trong RAM. Tên plan và kết quả T04 dùng hậu tố `20261119`, theo ngày chạy. Load giữ nguyên 6 VU, ramp-up 30 giây và tổng 150 giây. [Load](plans/23120410_Load_20261119.jmx) · [Stress](plans/23120410_Stress_20261119.jmx) · [Spike](plans/23120410_Spike_20261119.jmx)
 
 ## Tổng hợp ba lượt đo
@@ -42,19 +42,19 @@ SQLite có **107 đơn `pending`**, khớp từng checkout theo mã đơn, chủ
 
 ### Ảnh theo dõi Load
 
-Vỹ chụp thủ công hai ảnh trong lượt chạy lại. Các mốc dưới đây là timestamp `CAPTURE NOW` hiển thị trên terminal (UTC+7). Cả hai ảnh có JMeter CLI và Task Manager tab Details trong cùng khung, với hàng `node.exe` PID `31688` cùng cột CPU và Memory.
+Tôi chụp thủ công hai ảnh trong lượt chạy lại. Các mốc dưới đây là timestamp `CAPTURE NOW` hiển thị trên terminal (UTC+7). Cả hai ảnh có JMeter CLI và Task Manager tab Details trong cùng khung, với hàng `node.exe` PID `31688` cùng cột CPU và Memory.
 
 | Giai đoạn | Mốc terminal | VU đang chạy theo JMeter | Ảnh |
 | --- | --- | ---: | --- |
 | Tăng tải | 01:12:40.267 (`t=14,3 s`) | 3 | [Load ramp](evidence/t04/Load_ramp_20261119_011240.png) |
 | Đỉnh ổn định | 01:13:55.952 (`t=90,0 s`) | 6 | [Load peak](evidence/t04/Load_peak_20261119_011355.png) |
 
-Ảnh tăng tải cũng còn dòng tổng kết lượt đầu ở phía trên. Mốc dùng cho kết quả Load là lượt chạy lại lúc 01:12 với PID `31688`.
+Report view của lượt này là [Summary Report](evidence/t04/ReportView_Load_SummaryReport.png). Ảnh tăng tải cũng còn dòng tổng kết lượt đầu ở phía trên. Mốc dùng cho kết quả Load là lượt chạy lại lúc 01:12 với PID `31688`.
 
 ## Lịch sử Load
 
 - Hai lần chuẩn bị ngày 18/11 và đầu ngày 19/11 kết thúc ở bước chờ thiết lập ảnh, trước khi phát tải. Lần thứ hai kết thúc lúc 00:12:28 (UTC+7). [Biên bản lần chuẩn bị trước](evidence/t04/load-preparation.json)
-- Lượt đo bắt đầu lúc 00:55:03 ngày 19/11 đã kết thúc đúng lịch. Vỹ yêu cầu đo lại vì bộ ảnh thiếu ảnh chụp lúc tăng tải và thiếu PID trong Task Manager. Dữ liệu thô, dashboard và bản đối chiếu của lượt đầu được cất ngoài bộ nộp.
+- Lượt đo bắt đầu lúc 00:55:03 ngày 19/11 đã kết thúc đúng lịch. Tôi yêu cầu đo lại vì bộ ảnh thiếu ảnh chụp lúc tăng tải và thiếu PID trong Task Manager. Dữ liệu thô, dashboard và bản đối chiếu của lượt đầu được cất ngoài bộ nộp.
 
 ## Chuẩn bị Stress — 19/11/2026
 
@@ -92,7 +92,7 @@ Không chạm tiêu chí dừng theo p95, tỷ lệ lỗi hay tài nguyên. Thro
 
 ### Ảnh theo dõi Stress
 
-Vỹ chụp thủ công hai ảnh khi Stress đang chạy. Giờ chụp lấy theo tên file gốc (UTC+7). Cả hai ảnh hiện JMeter CLI và Task Manager tab Details trong cùng khung, với `node.exe` PID `26400` và các cột CPU, Memory. Đối chiếu `allThreads` trong JTL quanh giờ chụp xác nhận đúng bậc hiển thị trên terminal.
+Tôi chụp thủ công hai ảnh khi Stress đang chạy. Giờ chụp lấy theo tên file gốc (UTC+7). Cả hai ảnh hiện JMeter CLI và Task Manager tab Details trong cùng khung, với `node.exe` PID `26400` và các cột CPU, Memory. Đối chiếu `allThreads` trong JTL quanh giờ chụp xác nhận đúng bậc hiển thị trên terminal.
 
 | Giờ chụp | Mốc terminal | Bậc theo JMeter và JTL | Ảnh |
 | --- | --- | ---: | --- |
@@ -101,13 +101,15 @@ Vỹ chụp thủ công hai ảnh khi Stress đang chạy. Giờ chụp lấy th
 
 Cột CPU trong tab Details là ảnh chụp tức thời của lần cập nhật gần nhất và có thể hiển thị chậm khi tải đổi. Ở ảnh **144 VU**, Task Manager hiện **01%** cho PID `26400`. Mẫu gần giờ chụp nhất ở **dòng 123** của CSV, lúc **01:57:24.825 (UTC+7)**, ghi **29,09% CPU theo một lõi logic** và **98,94 MiB working set** của Node. 29,09% theo một lõi tương đương khoảng 1,45% nếu quy trên toàn bộ 20 luồng logic. Số đo chính thức dùng cho phân tích là CSV CPU/RAM. [CSV CPU/RAM](results/23120410_Stress_20261119_resources.csv)
 
+Report view của lượt này là [Aggregate Report](evidence/t04/ReportView_Stress_AggregateReport.png).
+
 ### Lịch sử Stress
 
 | Lượt bắt đầu (UTC+7) | VU cao nhất | Request | RPS | p95 toàn lượt (ms) | Tỷ lệ lỗi | Đơn khớp SQLite | Trạng thái và lý do |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 01:23:49.100 | 144 | 20.246 | 170,20 | 10 | 0,00% | 3.988 | Lưu riêng. Vỹ báo chụp sai mốc và yêu cầu chạy lại. |
+| 01:23:49.100 | 144 | 20.246 | 170,20 | 10 | 0,00% | 3.988 | Lưu riêng. Tôi báo chụp sai mốc và yêu cầu chạy lại. |
 | 01:30:48.380 | 144 | 20.224 | 170,00 | 10 | 0,00% | 3.991 | Lưu riêng. Do lỗi kỹ thuật khi chụp, ảnh đỉnh được chụp sau khi backend đã dừng. |
-| **01:55:40.786** | **144** | **20.203** | **170,12** | **10** | **0,00%** | **3.986** | **Bộ nộp**. Backend PID `26400`, có hai ảnh được Vỹ xác nhận ở 96 và 144 VU. |
+| **01:55:40.786** | **144** | **20.203** | **170,12** | **10** | **0,00%** | **3.986** | **Bộ nộp**. Backend PID `26400`, có hai ảnh được tôi xác nhận ở 96 và 144 VU. |
 
 Cả ba lượt kết thúc đúng lịch. JTL, dashboard, CSV tài nguyên, bản đối chiếu và ảnh có sẵn của hai lượt đầu được lưu ngoài bộ nộp. JTL, dashboard, CSV tài nguyên và hai ảnh trong bộ nộp đều thuộc lượt bắt đầu lúc 01:55:40.786.
 
@@ -149,11 +151,11 @@ SQLite có **1.490 đơn `pending`** khớp mỗi checkout theo mã đơn, chủ
 
 ### Ảnh theo dõi Spike
 
-Vỹ chụp thủ công hai ảnh khi Spike đang chạy. Giờ chụp lấy theo tên file gốc (UTC+7). Cả hai ảnh có JMeter CLI và Task Manager tab Details cùng khung, với `node.exe` PID `6536` và cột CPU, Memory.
+Tôi chụp thủ công hai ảnh khi Spike đang chạy. Giờ chụp lấy theo tên file gốc (UTC+7). Cả hai ảnh có JMeter CLI và Task Manager tab Details cùng khung, với `node.exe` PID `6536` và cột CPU, Memory.
 
 | Giờ chụp | Mốc terminal hiển thị | Pha tại thời điểm chụp | Ảnh |
 | --- | --- | --- | --- |
 | **01:39:41** | `RAMP` lúc 01:39:36.499 (`t=60,1 s`) | Đầu đỉnh, JTL ghi 144 VU quanh giờ chụp. Terminal giữ dòng tổng hợp 78 VU từ lúc tăng tải. | [Ảnh đầu đỉnh Spike](evidence/t04/Spike_early_peak_20261119_013941.png) |
 | **01:39:49** | `PEAK` lúc 01:39:45.698 (`t=69,3 s`) | Trong đỉnh 144 VU, khớp log JMeter và JTL. | [Ảnh đỉnh Spike](evidence/t04/Spike_peak_20261119_013949.png) |
 
-Hai ảnh ghi nhận backend đang chạy ở đầu và giữa đỉnh 144 VU. Bước chuyển từ 6 lên 144 VU diễn ra trong một giây, từ 01:39:36.421 đến 01:39:37.421 theo log thread. Log và JTL ghi lại bước chuyển đó. [JTL gốc](results/23120410_Spike_20261119.jtl) · [Mốc thread](evidence/t04/spike-verification.json)
+Report view của lượt này là [Response Time Graph](evidence/t04/ReportView_Spike_ResponseTimeGraph.png). Hai ảnh ghi nhận backend đang chạy ở đầu và giữa đỉnh 144 VU. Bước chuyển từ 6 lên 144 VU diễn ra trong một giây, từ 01:39:36.421 đến 01:39:37.421 theo log thread. Log và JTL ghi lại bước chuyển đó. [JTL gốc](results/23120410_Spike_20261119.jtl) · [Mốc thread](evidence/t04/spike-verification.json)

@@ -11,11 +11,11 @@ Plan [`23120410_Load_20261119.jmx`](plans/23120410_Load_20261119.jmx) chạy wor
 | Thời lượng | 150 giây tính cả ramp-up | Dành 120 giây theo cấu hình sau ramp-up để lặp workflow. Giới hạn thời gian tích lũy giỏ trong RAM và ghi đơn vào SQLite trong lượt Load. |
 | Think-time | Uniform Random Timer, 1–2 giây | Jitter 1.000 ms trên mức cố định 1.000 ms trước mỗi HTTP request. |
 
-Đây là mức khởi đầu của Load. Vỹ sẽ điều chỉnh ở T04 theo kết quả đo thực tế. Mỗi vòng gọi login để giữ bước auth-heavy, dù JWT của SUT không có `exp`. Login thành công cập nhật bộ đếm trong SQLite và checkout ghi đơn. Thread Group dùng **Start Next Thread Loop**. JMeter ghi sample lỗi, bỏ các request phụ thuộc còn lại của vòng và giữ VU cho vòng tiếp theo. Mỗi vòng bắt đầu bằng login mới và xóa các giá trị correlation cũ. [Môi trường T01](Environment.md) · [JMeter Thread Group](https://jmeter.apache.org/usermanual/component_reference.html#Thread_Group) · [Uniform Random Timer](https://jmeter.apache.org/usermanual/component_reference.html#Uniform_Random_Timer)
+T04 giữ nguyên mức này khi đo chính thức. Mỗi vòng gọi login để giữ bước auth-heavy, dù JWT của SUT không có `exp`. Login thành công cập nhật bộ đếm trong SQLite và checkout ghi đơn. Thread Group dùng **Start Next Thread Loop**. JMeter ghi sample lỗi, bỏ các request phụ thuộc còn lại của vòng và giữ VU cho vòng tiếp theo. Mỗi vòng bắt đầu bằng login mới và xóa các giá trị correlation cũ. [Môi trường T01](Environment.md) · [JMeter Thread Group](https://jmeter.apache.org/usermanual/component_reference.html#Thread_Group) · [Uniform Random Timer](https://jmeter.apache.org/usermanual/component_reference.html#Uniform_Random_Timer)
 
 ## 2. FR-01 và dữ liệu CSV
 
-Đặc tả FR-01 yêu cầu họ tên, email đúng định dạng và duy nhất, mật khẩu ít nhất 8 ký tự có chữ hoa, chữ thường, số, ký tự đặc biệt và xác nhận mật khẩu ở form. API `POST /api/register` nhận `name`, `email`, `password` và trả ID. Script kiểm tra tên, email duy nhất và quy tắc mật khẩu trước khi gửi. Trường xác nhận mật khẩu thuộc form theo đặc tả. [FR-01](../README.md#fr-01-đăng-ký-tài-khoản) · [Đặc tả API](../api_specification.md) · [Route register](../backend/server.js#L20-L30) · [Schema users](../backend/database.js#L50-L62)
+Đặc tả FR-01 yêu cầu họ tên, email đúng định dạng và duy nhất, mật khẩu ít nhất 8 ký tự có chữ hoa, chữ thường, số, ký tự đặc biệt và xác nhận mật khẩu ở form. API `POST /api/register` nhận `name`, `email`, `password` và trả ID. Script kiểm tra tên, email duy nhất và quy tắc mật khẩu trước khi gửi. Trường xác nhận mật khẩu thuộc form theo đặc tả. [FR-01](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/README.md#fr-01-đăng-ký-tài-khoản) · [Đặc tả API](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/api_specification.md) · [Route register](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/server.js#L20-L30) · [Schema users](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/database.js#L50-L62)
 
 | CSV | Vai trò |
 | --- | --- |
@@ -55,7 +55,7 @@ Bản đầu của JMX, ba CSV và script provision được lưu trước khi c
 
 JMeter 5.6.3 được chạy lại với **Eclipse Temurin JRE 17.0.21+9** trong runtime riêng. File ZIP của JRE được kiểm tra SHA-256. Bản JMX đã ghi phiên bản Java đã dùng và thuộc tính trỏ tới CSV credentials. [Eclipse Temurin 17](https://adoptium.net/temurin/releases/?version=17)
 
-Bản trước review dùng Groovy để đọc CSV và `stopthread` khi lỗi. Theo góp ý của Vỹ, plan chuyển sang ba CSV Data Set Config và **Start Next Thread Loop**. Bản sửa tiếp theo thay cách gán tài khoản cố định theo VU bằng CSV chung, dùng mỗi dòng một lần. Ở lượt duyệt, đường dẫn mặc định được chuyển sang CSV tổng hợp trong repo.
+Bản trước review dùng Groovy để đọc CSV và `stopthread` khi lỗi. Theo góp ý của tôi, plan chuyển sang ba CSV Data Set Config và **Start Next Thread Loop**. Bản sửa tiếp theo thay cách gán tài khoản cố định theo VU bằng CSV chung, dùng mỗi dòng một lần. Ở lượt duyệt, đường dẫn mặc định được chuyển sang CSV tổng hợp trong repo.
 
 ## 5. Kết quả pilot
 

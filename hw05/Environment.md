@@ -2,7 +2,7 @@
 
 ## Workflow dùng chung
 
-**Load, Stress và Spike** dùng cùng workflow trên REST API EShop với JMeter. Ngày đã chốt cho tên plan là `20261118`.
+**Load, Stress và Spike** dùng cùng workflow trên REST API EShop với JMeter. Hậu tố ngày trong tên plan là `20261119`, theo ngày chạy T04 và T05.
 
 | Bước | Nhóm | Method | Đường dẫn | Body JSON | HTTP mong đợi và điều kiện kiểm tra |
 | --- | --- | --- | --- | --- | --- |
@@ -12,20 +12,20 @@
 | 4 | Transactional | POST | `/api/cart` | `id`, `name`, `price`, `quantity` | **200**, `message = "Added to cart"`. Gửi `Authorization: Bearer <token>`. |
 | 5 | Transactional | POST | `/api/checkout` | `total_amount`, `shipping_address` | **200**, `message = "Checkout successful"` và có `orderId`. Gửi `Authorization: Bearer <token>`. |
 
-Body POST dùng `Content-Type: application/json`. Trong workflow, bước 3 dùng ID sản phẩm thuộc fixture đã đối chiếu với kết quả bước 2. Bước 4 dùng thông tin sản phẩm từ bước 3 và bước 5 dùng tổng tiền đã tính từ giá và số lượng. Các route đọc sản phẩm hoạt động khi gửi request không kèm token. Nguồn đối chiếu gồm [đặc tả API](../api_specification.md), [hướng dẫn cài đặt](../setup_guide.md) và [route backend](../backend/server.js).
+Body POST dùng `Content-Type: application/json`. Trong workflow, bước 3 dùng ID sản phẩm thuộc fixture đã đối chiếu với kết quả bước 2. Bước 4 dùng thông tin sản phẩm từ bước 3 và bước 5 dùng tổng tiền đã tính từ giá và số lượng. Các route đọc sản phẩm hoạt động khi gửi request không kèm token. Nguồn đối chiếu gồm [đặc tả API](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/api_specification.md), [hướng dẫn cài đặt](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/setup_guide.md) và [route backend](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/server.js).
 
 ## FR-02 và reset giữa các lượt
 
 | Nguồn | Kết quả đối chiếu |
 | --- | --- |
-| Yêu cầu FR-02 | Khóa tạm **30 giây** sau **3 lần** đăng nhập sai liên tiếp. [FR-02](../README.md#fr-02-đăng-nhập--khóa-tài-khoản) |
-| Đọc code | Điều kiện khóa là bộ đếm từ 3 trở lên, nhưng mỗi lần sai tăng **2**. Từ bộ đếm 0, code đạt ngưỡng ở lần sai thứ **2**. Code ghi thời hạn **180 giây**. Khi thời hạn còn hiệu lực, login trả **403**. Login đúng sau thời hạn đặt bộ đếm về 0 và xóa `locked_until`. Số lần sai được xác định qua đọc code. [Route login](../backend/server.js#L32-L66) |
+| Yêu cầu FR-02 | Khóa tạm **30 giây** sau **3 lần** đăng nhập sai liên tiếp. [FR-02](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/README.md#fr-02-đăng-nhập--khóa-tài-khoản) |
+| Đọc code | Điều kiện khóa là bộ đếm từ 3 trở lên, nhưng mỗi lần sai tăng **2**. Từ bộ đếm 0, code đạt ngưỡng ở lần sai thứ **2**. Code ghi thời hạn **180 giây**. Khi thời hạn còn hiệu lực, login trả **403**. Login đúng sau thời hạn đặt bộ đếm về 0 và xóa `locked_until`. Số lần sai được xác định qua đọc code ở T01 và tái hiện bằng runtime ngày 02/12/2026. [Route login](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/server.js#L32-L66) · [Bug report](evidence/issue/FR02_Issue.md) |
 | Kiểm tra runtime | Dùng một tài khoản tổng hợp, đặt sẵn trạng thái khóa 180 giây trong SQLite local. Cùng thông tin đăng nhập hợp lệ trả **403** khi đang khóa và **200** ở lần kiểm tra sau **180,378 giây**. SQLite sau login có `login_attempts = 0` và `locked_until = NULL`. [Bằng chứng smoke](evidence/t01-smoke.json) |
 
 Hai cách reset đã kiểm tra trên bản local:
 
 1. **Reset một tài khoản thử.** Dừng phát request, cập nhật `login_attempts = 0` và `locked_until = NULL` cho đúng ID trong cơ sở dữ liệu test. Đọc lại hai cột rồi thử đăng nhập hợp lệ. Smoke ghi **200** sau cập nhật.
-2. **Reset toàn bộ trước lượt đo độc lập.** Dừng backend của bản thử và khởi động lại với `node server.js`. Khi nạp `database.js`, backend tạo lại bảng và dữ liệu seed. Sau lần restart kiểm chứng có **2 tài khoản seed**, **5 sản phẩm**, **0 đơn**, và **0 tài khoản seed còn bị khóa hoặc có bộ đếm khác 0**. Tài khoản tổng hợp cũ biến mất. Tạo lại tài khoản dùng trong CSV và kiểm tra fixture sẵn sàng trước khi bắt đầu đo. Việc dừng tiến trình cũng tạo lại giỏ trong bộ nhớ. [Khởi tạo DB](../backend/database.js) · [Bằng chứng smoke](evidence/t01-smoke.json)
+2. **Reset toàn bộ trước lượt đo độc lập.** Dừng backend của bản thử và khởi động lại với `node server.js`. Khi nạp `database.js`, backend tạo lại bảng và dữ liệu seed. Sau lần restart kiểm chứng có **2 tài khoản seed**, **5 sản phẩm**, **0 đơn**, và **0 tài khoản seed còn bị khóa hoặc có bộ đếm khác 0**. Tài khoản tổng hợp cũ biến mất. Tạo lại tài khoản dùng trong CSV và kiểm tra fixture sẵn sàng trước khi bắt đầu đo. Việc dừng tiến trình cũng tạo lại giỏ trong bộ nhớ. [Khởi tạo DB](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/database.js) · [Bằng chứng smoke](evidence/t01-smoke.json)
 
 ## Ràng buộc ảnh hưởng tải
 
@@ -38,13 +38,13 @@ Hai cách reset đã kiểm tra trên bản local:
 | JWT | Token mới từ login có các claim `id`, `role`, `iat` và không có `exp`. Backend không đặt `expiresIn` khi ký, nên JWT login không có thời hạn hết hiệu lực do ứng dụng đặt. Bằng chứng ghi tên claim. |
 | Rate limit | Khi đọc ứng dụng Express và manifest phụ thuộc, không thấy cấu hình rate limit tổng quát hoặc trên năm route này. T01 chạy tuần tự trên loopback, chưa đo throttling dưới tải hoặc qua proxy. Hành vi khóa theo tài khoản được ghi riêng ở trên. |
 
-Nguồn kỹ thuật và bằng chứng. [Route backend](../backend/server.js) · [Schema và seed](../backend/database.js) · [Phụ thuộc backend](../backend/package.json) · [Bằng chứng smoke](evidence/t01-smoke.json)
+Nguồn kỹ thuật và bằng chứng. [Route backend](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/server.js) · [Schema và seed](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/database.js) · [Phụ thuộc backend](https://github.com/tranquocvy/eshop-sut-HW05/blob/main/backend/package.json) · [Bằng chứng smoke](evidence/t01-smoke.json)
 
 ## Smoke test và cấu hình máy
 
 Smoke chạy ngày **18/11/2026**, từ **14:22:39 đến 14:25:41 (UTC+07)**, trên bản sao backend tại `HW05/.runtime/T01/backend` tính từ workspace `SoftwareTesting`. Bản sao nằm ngoài Git working tree, lấy từ commit `85af3ba` và chỉ đổi địa chỉ lắng nghe trong `server.js` sang **127.0.0.1**. Script Python khởi động backend bằng `node server.js`, gửi request tuần tự tại `http://127.0.0.1:3000` và dùng một tài khoản tổng hợp có role `user`.
 
-T04 sẽ chạy JMeter vào cùng bản sao backend tại `http://127.0.0.1:3000`. Lệnh khởi động từ thư mục `SoftwareTesting` trên PowerShell:
+Các lượt T04 và T05 chạy JMeter vào bản sao backend dựng theo cách dưới đây, tại `http://127.0.0.1:3000`. Lệnh khởi động từ thư mục `SoftwareTesting` trên PowerShell:
 
 ```powershell
 Set-Location -LiteralPath 'HW05/.runtime/T01/backend'
@@ -89,7 +89,7 @@ Kiểm tra thêm `GET /api/products?search=Galaxy` trả **200** và đúng mộ
 | Hạng mục | Thông tin thu được |
 | --- | --- |
 | Hostname Windows lúc chạy smoke | `GOYOONJUNG` |
-| Hostname dùng khi quay video demo | `tranquocvy` |
+| Hostname khi quay video demo | `goyoonjung`, cùng máy. Đầu Video 1 in thêm `tranquocvy` và `23120410` bằng lệnh `echo` để nhận diện sinh viên. |
 | Model máy | Dell G15 5520 |
 | CPU | Intel Core i7-12700H, 14 lõi, 20 bộ xử lý logic |
 | RAM | 15,69 GiB theo `Win32_ComputerSystem` |
@@ -98,6 +98,6 @@ Kiểm tra thêm `GET /api/products?search=Galaxy` trả **200** và đúng mộ
 | Backend và cơ sở dữ liệu | Node.js 24.14.0, npm 11.21.0, driver `sqlite3` 6.0.1, SQLite engine 3.52.0, journal mode `delete` |
 | Công cụ tạo tải | Apache JMeter 5.6.3 chạy plan với Eclipse Temurin JRE 17.0.21+9. Ở T01, `jmeter.bat -v` chạy được với Java 25, nhưng pilot T02 trên Java 25 dừng khi Groovy báo `Unsupported class file major version 69`. Bản ZIP JMeter đã được kiểm tra SHA-512 và chữ ký Apache. [Chuẩn bị công cụ và kết quả pilot](Load_Plan.md) |
 
-Hostname trong bảng cấu hình được lấy từ Windows tại thời điểm chạy smoke T01. Hostname dùng khi quay video demo được ghi riêng để đối chiếu với bản ghi hình. Cấu hình máy lấy bằng `Get-CimInstance`, `Get-Partition` và `Get-Disk`.
+Hostname trong bảng cấu hình được lấy từ Windows tại thời điểm chạy smoke T01. Hostname khi quay video lấy từ lệnh `hostname` trong Video 1. Cấu hình máy lấy bằng `Get-CimInstance`, `Get-Partition` và `Get-Disk`.
 
-Ở các lượt đo dự kiến, JMeter và SUT dùng chung máy nên CPU, RAM và I/O mà chúng sử dụng có thể ảnh hưởng lẫn nhau. SQLite dùng một file, và cùng một workflow có ít nhất hai ghi DB, ở login thành công và checkout. Giỏ được giữ trong bộ nhớ của backend. Chưa đo tranh chấp ghi, tài nguyên dưới tải, p95 hoặc throughput tại T01.
+Ở các lượt đo, JMeter và SUT dùng chung máy nên CPU, RAM và I/O mà chúng sử dụng có thể ảnh hưởng lẫn nhau. SQLite dùng một file, và cùng một workflow có ít nhất hai ghi DB, ở login thành công và checkout. Giỏ được giữ trong bộ nhớ của backend. Chưa đo tranh chấp ghi, tài nguyên dưới tải, p95 hoặc throughput tại T01.

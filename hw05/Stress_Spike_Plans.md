@@ -183,4 +183,4 @@ Trong Stress, bốn cửa sổ ổn định `[2,9)`, `[14,21)`, `[26,33)`, `[38,
 
 Ở bản trước review, cửa sổ `[38,47)` chạm phần kết thúc lệch nhau giữa các thread. Vì vậy cửa sổ pilot cuối chỉ xét đến giây 45. Ở lượt kiểm tra dừng sớm trên bản sửa, JMeter nhận `Shutdown` sau checkout đầu tiên và kết thúc với mã 0. Ba nhóm được lên lịch sau đó không phát sample. [JTL kiểm Shutdown](evidence/t03-stress-shutdown.jtl) · [Tổng hợp và trích log Shutdown](evidence/t03-pilots.json)
 
-Hai pilot xác nhận workflow và lịch tải của bản sửa ở quy mô nhỏ. T04 sẽ kiểm tra độ trễ Stress có lặp lại ở bậc 30 giây và đo thời gian hồi phục của Spike sau đỉnh 144 VU.
+Hai pilot xác nhận workflow và lịch tải của bản sửa ở quy mô nhỏ. T04 đã kiểm tra độ trễ Stress ở bậc 30 giây và đo thời gian hồi phục của Spike sau đỉnh 144 VU. [Kết quả T04](T04_Execution.md)
