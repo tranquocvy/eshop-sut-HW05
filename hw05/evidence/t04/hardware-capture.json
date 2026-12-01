@@ -1,6 +1,7 @@
 {
-  "file": "hardware_dxdiag_20261118_152538Z.jpg",
-  "capture_started_utc": "2026-11-18T15:25:38.853Z",
-  "capture_finished_utc": "2026-11-18T15:25:38.961Z",
+  "file": "hardware_dxdiag_20261130_102029Z.png",
+  "capture_time_local": "2026-11-30T17:20:29+07:00",
+  "capture_time_utc": "2026-11-30T10:20:29Z",
+  "capture_method": "manual screenshot of dxdiag System tab by the student; replaces the broken 2026-11-18 image",
   "hostname": "GOYOONJUNG"
 }
