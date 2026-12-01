@@ -17,13 +17,13 @@ Load, Stress, Spike và Endurance dùng chung workflow JMeter trên REST API. Lo
 
 | STT | Tiêu chí | Điểm tối đa | Điểm tự chấm |
 | --- | --- | ---: | ---: |
-| 1 | Task 1 — Load testing | 30 | |
-| 2 | Task 1 — Stress testing | 20 | |
-| 3 | Task 1 — Spike testing | 20 | |
-| 4 | Task 2 — Phân tích bằng AI và misinterpretation hunt, kèm giá trị từ raw log | 10 | |
-| 5 | Task 3 — Đề xuất Continuous Performance Testing | 10 | |
-| 6 | Agent Skill | 10 | |
-| | **Tổng** | **100** | |
+| 1 | Task 1 — Load testing | 30 | 30 |
+| 2 | Task 1 — Stress testing | 20 | 20 |
+| 3 | Task 1 — Spike testing | 20 | 20 |
+| 4 | Task 2 — Phân tích bằng AI và misinterpretation hunt, kèm giá trị từ raw log | 10 | 10 |
+| 5 | Task 3 — Đề xuất Continuous Performance Testing | 10 | 10 |
+| 6 | Agent Skill | 10 | 10 |
+| | **Tổng** | **100** | **100** |
 
 ## Tóm tắt kiểm thử
 
