@@ -53,7 +53,7 @@ Load, Stress, Spike và Endurance dùng chung workflow JMeter trên REST API. Lo
 - [Phân tích JTL và phản biện T06](AI_Log_Analysis.md) · [Output nguyên văn](ai/T06_External_AI_Raw.txt) · [Script tái tính](evidence/t06/recompute_jtl.py).
 - [Continuous Performance Testing](Continuous_Perf_Testing.md) · [Sơ đồ để chèn PDF A4](Continuous_Perf_Testing_Flow.png) · [Script tái tính biên độ p95](evidence/t07/recompute_noise.py).
 - [AI Audit Report](ai/AI_Audit_Report.md), [Prompt Log](ai/PromptLog.md) và [AI Critique](ai/AI_Critique.md).
-- [Khai báo sử dụng AI](ai/AI_Disclosure.md) và [Bảng kiểm quyền riêng tư](ai/AI_Privacy_Checklist.md).
+- [Khai báo sử dụng AI](ai/AI_Disclosure.md).
 - `plans/` lưu test plan và `data/` lưu CSV dùng để tham số hóa request.
 - `results/` lưu kết quả chạy và `evidence/` lưu bằng chứng tài nguyên, phần cứng và issue.
 - [Agent Skill EShop](skills/eshop-perf-testing/SKILL.md) · [Runbook hai video](demo/README.md) · [Lệnh và kết quả smoke](evidence/t07/skill-run/Run.md).

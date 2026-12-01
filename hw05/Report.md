@@ -172,4 +172,4 @@ I use AI tools for the following tasks,
 - Soạn và sửa tài liệu kiểm thử, báo cáo và hồ sơ AI theo review (T00–T07B).
 - Hoàn thiện bộ nộp, tái hiện FR-02, kết xuất report view, dựng nháp AI Critique từ Prompt Log và xuất PDF (T08).
 
-Các lượt trao đổi với OpenAI Codex ở T00–T07B được ghi trong [Prompt Log](ai/PromptLog.md). Đánh giá từng sản phẩm nằm trong [AI Audit Report](ai/AI_Audit_Report.md), khai báo và cam đoan trong [AI Disclosure](ai/AI_Disclosure.md) và [Privacy Checklist](ai/AI_Privacy_Checklist.md).
+Các lượt trao đổi với OpenAI Codex ở T00–T07B được ghi trong [Prompt Log](ai/PromptLog.md). Đánh giá từng sản phẩm nằm trong [AI Audit Report](ai/AI_Audit_Report.md), khai báo và cam đoan trong [AI Disclosure](ai/AI_Disclosure.md).
