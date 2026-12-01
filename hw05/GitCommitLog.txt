@@ -1,5 +1,29 @@
 HW05 - Git commit log (git log, commits before this file was exported)
 
+1717cd1bc4ac32f6246cfc51553ebe0ed678d6ac
+2026-12-02T00:40:33+07:00
+docs(hw05): add self-assessment
+
+985730b8ca457e8c75728e0d6c98ee0684f1211c
+2026-12-02T00:40:32+07:00
+docs(hw05): explain AI test plan mistakes and parameters
+
+ba1cd58e8608ab9bcbb674067619a6f264d1d815
+2026-12-02T00:40:32+07:00
+docs(hw05): date AI audit report
+
+944335820111c3dc57edb1b6de97dcbef1112a46
+2026-12-02T00:30:50+07:00
+docs(hw05): drop optional privacy checklist
+
+d661bff71ce18dd3b83efe29839ac293a784dbb0
+2026-12-02T00:30:50+07:00
+docs(hw05): date AI disclosure
+
+58855d2a961662b60dd7419405d289a4add6480c
+2026-12-02T00:20:35+07:00
+docs(hw05): link FR-02 issue and export commit log
+
 0b8023b482b07cf8c7bc01450cef215cc372e5a1
 2026-12-02T00:13:28+07:00
 docs(hw05): complete AI audit, disclosure and critique draft
