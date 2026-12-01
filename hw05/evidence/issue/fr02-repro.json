@@ -1,0 +1,63 @@
+{
+  "sut": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "finished_utc": "2026-12-01T17:07:38.720844+00:00",
+  "locked_until_utc": "2026-12-01T17:07:36.099000+00:00",
+  "steps": [
+    {
+      "t_s": 0.4,
+      "step": "correct password (control)",
+      "http": 200,
+      "error": null,
+      "login_attempts": 0,
+      "locked_until": null
+    },
+    {
+      "t_s": 0.7,
+      "step": "wrong password #1",
+      "http": 401,
+      "error": "Invalid email or password",
+      "login_attempts": 2,
+      "locked_until": null
+    },
+    {
+      "t_s": 1.0,
+      "step": "wrong password #2",
+      "http": 401,
+      "error": "Invalid email or password",
+      "login_attempts": 4,
+      "locked_until": "2026-12-01T17:07:36.099Z"
+    },
+    {
+      "t_s": 1.3,
+      "step": "correct password right after #2",
+      "http": 403,
+      "error": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "login_attempts": 4,
+      "locked_until": "2026-12-01T17:07:36.099Z"
+    },
+    {
+      "t_s": 36.3,
+      "step": "correct password, spec lock over",
+      "http": 403,
+      "error": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "login_attempts": 4,
+      "locked_until": "2026-12-01T17:07:36.099Z"
+    },
+    {
+      "t_s": 179.4,
+      "step": "correct password, before 180 s",
+      "http": 403,
+      "error": "Tài khoản đã bị khóa. Vui lòng thử lại sau.",
+      "login_attempts": 4,
+      "locked_until": "2026-12-01T17:07:36.099Z"
+    },
+    {
+      "t_s": 183.4,
+      "step": "correct password, after 180 s",
+      "http": 200,
+      "error": null,
+      "login_attempts": 0,
+      "locked_until": null
+    }
+  ]
+}
