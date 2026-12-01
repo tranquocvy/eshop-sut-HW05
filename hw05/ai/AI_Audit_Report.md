@@ -26,9 +26,13 @@ I use AI tools for the following tasks,
 - Đề xuất luồng continuous performance testing, tính biên độ p95 từ các lượt local và vẽ sơ đồ để in A4 (T07A).
 - Đóng gói Agent Skill, viết script chạy và đọc JTL, kiểm chứng workflow bằng smoke local và soạn kịch bản quay demo (T07B).
 - Soạn và sửa tài liệu kiểm thử, báo cáo và hồ sơ AI theo review (T00–T07B).
-- Hoàn thiện bộ nộp, tái hiện FR-02, kết xuất report view, dựng nháp AI Critique từ Prompt Log và xuất PDF (T08).
+- Soạn runbook và script demo, chạy smoke trong Video 2 (Codex, Claude).
+- Review output của Codex, đề xuất quyết định và soạn phần lớn prompt gửi Codex ở T00–T07B (Claude).
+- Hoàn thiện bộ nộp T08 gồm sửa tài liệu, tái hiện FR-02, kết xuất report view, soạn và đăng Issue, dựng nháp AI Critique, xuất PDF, commit và đóng ZIP (Claude).
 
-Với T00–T07B, công cụ, ngày giờ, prompt và phản hồi được ghi trong [Prompt Log](PromptLog.md).
+Công cụ AI đã dùng là **OpenAI Codex** và **Claude Code** (Claude Sonnet 5.5, Claude Opus 5.5). Công cụ, ngày giờ, prompt và phản hồi được ghi trong [Prompt Log Codex](PromptLog.md) và [Prompt Log Claude](PromptLog_Claude.md). Các công cụ khác là Apache JMeter 5.6.3, Task Manager, dxdiag và OBS Studio. Verdict của các dòng T08 do Claude đề xuất, tôi duyệt khi ký xác nhận. Lượt cuối lúc 01:09 ngày 02/12/2026 có prompt nguyên văn “ò bổ sung cái đóng commit đó vào”, output là phần khai báo Claude, các lượt Codex P-060 đến P-064 và hai Prompt Log.
+
+Claude tham gia từ 18/11/2026. Các bản khai trước 02/12/2026 chỉ nêu Codex và được thay bằng bản này.
 
 ## 3. Bảng Audit theo artifact
 
@@ -62,15 +66,24 @@ Mỗi dòng dành cho một sản phẩm thực tế trong bộ nộp, chẳng h
 | T07B · OpenAI Codex · [P-057](PromptLog.md#p-057) | Bộ script gồm [chạy JMeter](../skills/eshop-perf-testing/scripts/run_profile.ps1), [phân tích JTL](../skills/eshop-perf-testing/scripts/analyze_jtl.py) và [so baseline](../skills/eshop-perf-testing/scripts/compare_baseline.py) | VALID | Wrapper đã chạy smoke. Analyzer khớp dashboard smoke và bốn dashboard T04/T05. Comparator báo WARN với đầu vào smoke thiếu lượt và lệch profile, đồng thời đạt kiểm tra PASS/WARN/FAIL với JSON tổng hợp. [Bằng chứng](../evidence/t07/skill-run/Run.md) · [P-058](PromptLog.md#p-058) | Tôi duyệt bộ script trong phạm vi đã kiểm và yêu cầu đưa vào bộ nộp. [P-059](PromptLog.md#p-059) |
 | T07B · OpenAI Codex · [P-057](PromptLog.md#p-057) · [P-058](PromptLog.md#p-058) | Lượt smoke local gồm [lệnh và kết quả](../evidence/t07/skill-run/Run.md), [JTL gốc](../evidence/t07/skill-run/run.jtl), [thống kê dashboard](../evidence/t07/skill-run/statistics.json) và [đối chiếu SQLite](../evidence/t07/skill-run/verification.json) | VALID | Lượt 2 VU trong 30 giây qua đủ năm endpoint, có 35 sample và 0 lỗi. Sáu checkout khớp SQLite theo mã đơn và người dùng. [P-058](PromptLog.md#p-058) | Tôi đồng ý giải phóng RAM trước lượt chạy và duyệt bộ kết quả smoke. Codex chạy, lưu bằng chứng và đối chiếu các chỉ số. [P-058](PromptLog.md#p-058) · [P-059](PromptLog.md#p-059) |
 | T07B · OpenAI Codex · [P-057](PromptLog.md#p-057) | [Kịch bản quay demo](../skills/eshop-perf-testing/DEMO.md) | VALID | Kịch bản gồm lời gọi agent, các lệnh dựng SUT, chạy smoke và đọc kết quả, cùng đoạn giải thích điều kiện so baseline. Verdict áp dụng cho kịch bản đã duyệt. [P-058](PromptLog.md#p-058) · [P-059](PromptLog.md#p-059) | Tôi duyệt kịch bản và yêu cầu để trống link video trong README để tự điền sau khi quay. [P-059](PromptLog.md#p-059) |
+| T00–T07B · Claude Code · [C-000](PromptLog_Claude.md#c-000)–[C-063](PromptLog_Claude.md#c-063) | Review output Codex và block prompt tôi gửi Codex | INCOMPLETE | Phần review chỉ ra được các lỗi ở T02, T03 và T06. Một số nhận định sai khi chưa mở file hoặc chưa đọc đề, như luồng 5 bước do đề quy định và bảng “Đạt” trước khi nộp. [C-065](PromptLog_Claude.md#c-065) · [C-082](PromptLog_Claude.md#c-082) · [C-084](PromptLog_Claude.md#c-084) | Tôi chọn phương án ở từng bước, sửa một số block rồi gửi Codex. Các yêu cầu sửa ở những dòng T01–T07B phía trên phần lớn do Claude soạn theo trao đổi đó. [C-019](PromptLog_Claude.md#c-019) · [C-028](PromptLog_Claude.md#c-028) · [C-033](PromptLog_Claude.md#c-033) |
+| T08 · OpenAI Codex · [P-060](PromptLog.md#p-060)–[P-062](PromptLog.md#p-062) | Bản đầu [runbook và script demo](../demo/README.md) | INCOMPLETE | Script gọi `pwsh` nên dừng với WinError 2 khi máy chưa có PowerShell 7. Lời thoại dài, khó nói khi quay. [C-071](PromptLog_Claude.md#c-071) · [C-072](PromptLog_Claude.md#c-072) | Tôi cài PowerShell 7 rồi chạy lại ba lượt cho Video 1. Runbook được viết lại ở dòng kế tiếp. |
+| T08 · Claude Code · [C-073](PromptLog_Claude.md#c-073)–[C-079](PromptLog_Claude.md#c-079) | Bản sửa [runbook Video 1](../demo/Video1_Task1_Runbook.md) và [Video 2](../demo/Video2_Skill_Runbook.md) | INCOMPLETE | Bản đầu quá ngắn và tách quá nhiều cảnh. Kịch bản Video 2 bắt gõ tay nhiều lệnh thay vì cho agent chạy skill. [C-074](PromptLog_Claude.md#c-074) · [C-077](PromptLog_Claude.md#c-077) | Tôi yêu cầu gom cảnh, đổi Video 2 thành một prompt, in từng bước và lọc PID. Tôi tự quay và thuyết minh hai video. [C-074](PromptLog_Claude.md#c-074) · [C-077](PromptLog_Claude.md#c-077) · [C-079](PromptLog_Claude.md#c-079) |
+| T08 · Claude Code · [C-069](PromptLog_Claude.md#c-069) | Thay [ảnh dxdiag](../evidence/t04/hardware_dxdiag_20261130_102029Z.png) do tôi chụp và cập nhật link | INCOMPLETE | Claude đổi cả hai link ảnh trong Prompt Log cũ, làm log sai lịch sử. [C-084](PromptLog_Claude.md#c-084) | Link trong log được khôi phục về ảnh ở commit `2d24076`. |
+| T08 · OpenAI Codex · [P-064](PromptLog.md#p-064) | Lượt smoke Video 2 gồm [JTL](../evidence/t07/video2-run/run.jtl), [phân tích](../evidence/t07/video2-run/analysis.txt) và [đối chiếu](../evidence/t07/video2-run/verification.json) | VALID | 35 sample, 0 lỗi, 6 checkout khớp SQLite, comparator trả WARN đúng điều kiện. | Giữ nguyên kết quả của lượt quay. |
+| T08 · Claude Code · [C-084](PromptLog_Claude.md#c-084)–[C-085](PromptLog_Claude.md#c-085) | [Script FR-02](../evidence/issue/fr02_repro.py), [dữ liệu](../evidence/issue/fr02-repro.json), ảnh terminal và [Issue](../evidence/issue/FR02_Issue.md) | VALID | Chạy thật trên backend sạch, HTTP và SQLite cùng xác nhận khóa sau 2 lần sai và 180 giây. | Tôi cho phép đăng Issue và push. [C-085](PromptLog_Claude.md#c-085) |
+| T08 · Claude Code · [C-084](PromptLog_Claude.md#c-084) | Ba [ảnh report view](../Report.md#report-view) kết xuất từ listener của plan | INCOMPLETE | Bản đầu của Response Time Graph dùng khoảng gộp mặc định 10 giây, khác 5 giây trong plan. | Kết xuất lại với 5 giây, số liệu khớp JTL. |
+| T08 · Claude Code · [C-084](PromptLog_Claude.md#c-084) | Nháp [AI Critique](AI_Critique.md) | VALID | 275 từ, ví dụ lấy từ Prompt Log và JTL. | Tôi đọc, kiểm và giữ nội dung. [C-083](PromptLog_Claude.md#c-083) · [C-088](PromptLog_Claude.md#c-088) |
+| T08 · Claude Code · [C-082](PromptLog_Claude.md#c-082)–[C-088](PromptLog_Claude.md#c-088) | Sửa [README](../README.md), [Report](../Report.md), tài liệu T01–T06 và hồ sơ AI, kể cả lượt 01:09 ngày 02/12/2026 bổ sung khai báo này | INCOMPLETE | Bản trước thiếu bảng lỗi AI kèm nguyên nhân, khai báo Claude và các lượt Codex sau T07B. [C-088](PromptLog_Claude.md#c-088) | Tôi yêu cầu rà lại đề và đồng ý bổ sung khai báo. Bảng và log được thêm trước khi nộp. [C-088](PromptLog_Claude.md#c-088) |
 
 ## 4. Tổng kết đánh giá
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 12 | 46,15% |
-| INCOMPLETE | 14 | 53,85% |
+| VALID | 15 | 42,86% |
+| INCOMPLETE | 20 | 57,14% |
 | INVALID | 0 | 0% |
-| **Tổng** | **26** | **100%** |
+| **Tổng** | **35** | **100%** |
 
 ## 5. Xác nhận
 
@@ -80,5 +93,5 @@ Phần cam đoan nằm trong [Biểu mẫu Khai báo Sử dụng AI](AI_Disclosu
 | --- | --- |
 | Họ tên sinh viên | Trần Quốc Vỹ |
 | MSSV | 23120410 |
-| Ngày xác nhận | 02/12/2026 |
+| Ngày xác nhận | |
 | Chữ ký | Trần Quốc Vỹ |

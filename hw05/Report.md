@@ -212,6 +212,8 @@ I use AI tools for the following tasks,
 - Đề xuất luồng continuous performance testing, tính biên độ p95 từ các lượt local và vẽ sơ đồ để in A4 (T07A).
 - Đóng gói Agent Skill, viết script chạy và đọc JTL, kiểm chứng workflow bằng smoke local và soạn kịch bản quay demo (T07B).
 - Soạn và sửa tài liệu kiểm thử, báo cáo và hồ sơ AI theo review (T00–T07B).
-- Hoàn thiện bộ nộp, tái hiện FR-02, kết xuất report view, dựng nháp AI Critique từ Prompt Log và xuất PDF (T08).
+- Soạn runbook và script demo, chạy smoke trong Video 2 (Codex, Claude).
+- Review output của Codex, đề xuất quyết định và soạn phần lớn prompt gửi Codex ở T00–T07B (Claude).
+- Hoàn thiện bộ nộp T08 gồm sửa tài liệu, tái hiện FR-02, kết xuất report view, soạn và đăng Issue, dựng nháp AI Critique, xuất PDF, commit và đóng ZIP (Claude).
 
-Các lượt trao đổi với OpenAI Codex ở T00–T07B được ghi trong [Prompt Log](ai/PromptLog.md). Đánh giá từng sản phẩm nằm trong [AI Audit Report](ai/AI_Audit_Report.md), khai báo và cam đoan trong [AI Disclosure](ai/AI_Disclosure.md).
+Công cụ AI đã dùng là OpenAI Codex và Claude Code. Các lượt trao đổi được ghi trong [Prompt Log Codex](ai/PromptLog.md) và [Prompt Log Claude](ai/PromptLog_Claude.md). Đánh giá từng sản phẩm nằm trong [AI Audit Report](ai/AI_Audit_Report.md), khai báo và cam đoan trong [AI Disclosure](ai/AI_Disclosure.md).
