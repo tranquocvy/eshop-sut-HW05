@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "01 Login": 8,
+    "02 Search products": 8,
+    "03 Product detail": 7,
+    "04 Add to cart": 6,
+    "05 Checkout": 6
+  },
+  "samples": 35,
+  "errors": 0,
+  "checkout_matched": true,
+  "orders": 6,
+  "max_vu": 2,
+  "rps": 1.3176222565222302,
+  "p95_ms": 16.999999999999872,
+  "t0_epoch_ms": 1796141962048,
+  "sqlite": {
+    "roles": {
+      "admin": 1,
+      "user": 17
+    },
+    "products": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "orders": 6,
+    "locks_or_attempts": 0,
+    "fixture_users": 16,
+    "quick_check": "ok"
+  },
+  "dashboard_matches": {
+    "Total": true,
+    "01 Login": true,
+    "02 Search products": true,
+    "03 Product detail": true,
+    "04 Add to cart": true,
+    "05 Checkout": true
+  },
+  "matched_orders": 6,
+  "successful_checkouts": 6,
+  "http_codes": {
+    "200": 35
+  },
+  "credential_eof": false,
+  "resources": {
+    "observations": 29,
+    "peak_host_cpu_pct": 43.43,
+    "min_available_ram_mib": 3471,
+    "node_alive": true
+  },
+  "jmeter_warn_or_error_log_lines": []
+}

@@ -1,0 +1,36 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect,"fixture_product_id","authenticated_user_id","order_id"
+1796141964494,41,01 Login,200,OK,Load Users 1-1,text,true,,680,286,1,1,http://127.0.0.1:3000/api/login,41,0,31,1,3,null
+1796141966536,3,01 Login,200,OK,Load Users 1-2,text,true,,680,286,2,2,http://127.0.0.1:3000/api/login,3,0,1,1,4,null
+1796141966619,4,02 Search products,200,OK,Load Users 1-1,text,true,,453,201,2,2,http://127.0.0.1:3000/api/products?search=iPhone,4,0,0,1,3,null
+1796141968284,3,03 Product detail,200,OK,Load Users 1-1,text,true,,451,189,2,2,http://127.0.0.1:3000/api/products/1,3,0,0,1,3,null
+1796141968382,2,02 Search products,200,OK,Load Users 1-2,text,true,,453,201,2,2,http://127.0.0.1:3000/api/products?search=iPhone,2,0,0,1,4,null
+1796141969747,2,03 Product detail,200,OK,Load Users 1-2,text,true,,451,189,2,2,http://127.0.0.1:3000/api/products/1,2,0,0,1,4,null
+1796141970273,3,04 Add to cart,200,OK,Load Users 1-1,text,true,,294,426,2,2,http://127.0.0.1:3000/api/cart,3,0,0,1,3,null
+1796141971673,2,04 Add to cart,200,OK,Load Users 1-2,text,true,,294,426,2,2,http://127.0.0.1:3000/api/cart,2,0,0,1,4,null
+1796141972290,8,05 Checkout,200,OK,Load Users 1-1,text,true,,312,471,2,2,http://127.0.0.1:3000/api/checkout,8,0,0,1,3,1
+1796141973489,4,01 Login,200,OK,Load Users 1-1,text,true,,680,286,2,2,http://127.0.0.1:3000/api/login,3,0,0,2,5,null
+1796141973592,9,05 Checkout,200,OK,Load Users 1-2,text,true,,312,471,2,2,http://127.0.0.1:3000/api/checkout,9,0,0,1,4,2
+1796141974636,3,02 Search products,200,OK,Load Users 1-1,text,true,,480,201,2,2,http://127.0.0.1:3000/api/products?search=Galaxy,3,0,0,2,5,null
+1796141974876,4,01 Login,200,OK,Load Users 1-2,text,true,,680,286,2,2,http://127.0.0.1:3000/api/login,4,0,0,2,6,null
+1796141976055,2,03 Product detail,200,OK,Load Users 1-1,text,true,,480,189,2,2,http://127.0.0.1:3000/api/products/2,2,0,0,2,5,null
+1796141976740,2,02 Search products,200,OK,Load Users 1-2,text,true,,480,201,2,2,http://127.0.0.1:3000/api/products?search=Galaxy,2,0,0,2,6,null
+1796141977753,2,04 Add to cart,200,OK,Load Users 1-1,text,true,,294,433,2,2,http://127.0.0.1:3000/api/cart,2,0,0,2,5,null
+1796141978502,2,03 Product detail,200,OK,Load Users 1-2,text,true,,480,189,2,2,http://127.0.0.1:3000/api/products/2,2,0,0,2,6,null
+1796141979515,7,05 Checkout,200,OK,Load Users 1-1,text,true,,312,468,2,2,http://127.0.0.1:3000/api/checkout,7,0,0,2,5,3
+1796141979861,2,04 Add to cart,200,OK,Load Users 1-2,text,true,,294,433,2,2,http://127.0.0.1:3000/api/cart,2,0,0,2,6,null
+1796141981075,11,05 Checkout,200,OK,Load Users 1-2,text,true,,312,468,2,2,http://127.0.0.1:3000/api/checkout,11,0,0,2,6,4
+1796141981502,2,01 Login,200,OK,Load Users 1-1,text,true,,680,286,2,2,http://127.0.0.1:3000/api/login,2,0,0,3,7,null
+1796141982738,2,02 Search products,200,OK,Load Users 1-1,text,true,,450,202,2,2,http://127.0.0.1:3000/api/products?search=MacBook,2,0,0,3,7,null
+1796141982920,2,01 Login,200,OK,Load Users 1-2,text,true,,680,286,2,2,http://127.0.0.1:3000/api/login,1,0,0,3,8,null
+1796141984096,3,03 Product detail,200,OK,Load Users 1-1,text,true,,448,189,2,2,http://127.0.0.1:3000/api/products/3,3,0,0,3,7,null
+1796141984466,1,02 Search products,200,OK,Load Users 1-2,text,true,,450,202,2,2,http://127.0.0.1:3000/api/products?search=MacBook,1,0,0,3,8,null
+1796141985281,4,04 Add to cart,200,OK,Load Users 1-1,text,true,,294,423,2,2,http://127.0.0.1:3000/api/cart,3,0,0,3,7,null
+1796141986054,3,03 Product detail,200,OK,Load Users 1-2,text,true,,448,189,2,2,http://127.0.0.1:3000/api/products/3,3,0,0,3,8,null
+1796141986898,7,05 Checkout,200,OK,Load Users 1-1,text,true,,312,470,2,2,http://127.0.0.1:3000/api/checkout,7,0,0,3,7,5
+1796141987161,3,04 Add to cart,200,OK,Load Users 1-2,text,true,,294,423,2,2,http://127.0.0.1:3000/api/cart,3,0,0,3,8,null
+1796141987984,2,01 Login,200,OK,Load Users 1-1,text,true,,680,286,2,2,http://127.0.0.1:3000/api/login,2,0,0,4,9,null
+1796141988320,8,05 Checkout,200,OK,Load Users 1-2,text,true,,312,470,2,2,http://127.0.0.1:3000/api/checkout,8,0,0,3,8,6
+1796141989593,2,02 Search products,200,OK,Load Users 1-1,text,true,,461,202,2,2,http://127.0.0.1:3000/api/products?search=AirPods,2,0,0,4,9,null
+1796141989782,2,01 Login,200,OK,Load Users 1-2,text,true,,683,286,2,2,http://127.0.0.1:3000/api/login,2,0,0,4,10,null
+1796141991038,2,03 Product detail,200,OK,Load Users 1-1,text,true,,461,189,2,2,http://127.0.0.1:3000/api/products/4,2,0,0,4,9,null
+1796141991055,2,02 Search products,200,OK,Load Users 1-2,text,true,,461,202,1,1,http://127.0.0.1:3000/api/products?search=AirPods,2,0,0,4,10,null
