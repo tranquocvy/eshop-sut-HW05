@@ -8,6 +8,14 @@ HW05-AI kiểm thử hiệu năng REST API của EShop. Bản làm việc lấy 
 
 Load, Stress, Spike và Endurance dùng cùng workflow trên JMeter. Luồng gồm login, danh sách hoặc tìm kiếm, chi tiết sản phẩm, thêm giỏ và checkout. [Bảng endpoint, cấu hình máy và kết quả smoke](Environment.md)
 
+Repository công khai chứa test plan, dữ liệu và kết quả là [tranquocvy/eshop-sut-HW05](https://github.com/tranquocvy/eshop-sut-HW05).
+
+| Endpoint group | Request trong workflow | Cách workflow bao phủ |
+| --- | --- | --- |
+| Auth-heavy | `POST /api/login` | Mỗi vòng đăng nhập lại bằng một tài khoản mới, đọc và cập nhật bộ đếm FR-02 trong SQLite rồi ký JWT. |
+| Read-heavy | `GET /api/products?search=…`, `GET /api/products/:id` | Tìm theo từ khóa CSV bằng truy vấn `LIKE`, rồi đọc chi tiết theo ID lấy từ kết quả tìm kiếm. |
+| Transactional | `POST /api/cart`, `POST /api/checkout` | Gửi JWT của bước login, ghi giỏ trong RAM rồi ghi đơn vào SQLite. Đơn được đối chiếu theo `orderId`. |
+
 ## 2. Thiết kế và thực thi
 
 | Hạng mục | Yêu cầu dùng để đối chiếu |
@@ -18,6 +26,40 @@ Load, Stress, Spike và Endurance dùng cùng workflow trên JMeter. Luồng g�
 | Account lockout | Ghi nhận nếu Stress hoặc Spike kích hoạt khóa. Đối chiếu với FR-02 và dùng quy trình reset đã kiểm chứng tại T01. |
 | Endurance | Duy trì tải 10–15 phút và báo cáo ngưỡng có số liệu đo. |
 | Demo và issue | Demo unlisted từ 6 phút, có công cụ và resource monitor cùng khung hình, với lời thuyết minh tiếng Việt của sinh viên. Issue thực tế có ảnh bằng chứng. |
+
+### Tham số và lý do chọn
+
+| Kịch bản | VU và ramp-up | Think-time | Lý do |
+| --- | --- | --- | --- |
+| Load | 6 VU, ramp-up 30 s, tổng 150 s | 1–2 s | Mức nền cho máy dùng chung JMeter và backend. Ramp-up cách khoảng 5 s mỗi VU để đăng nhập không dồn cùng lúc. [Load](Load_Plan.md) |
+| Stress | 24 → 48 → 96 → 144 VU, mỗi bậc 30 s, ramp-up 2 s | 300–600 ms | Bậc lấy từ lượt thăm dò. Think-time ngắn tăng tải mà không cần thêm thread và RAM. [Stress](Stress_Spike_Plans.md) |
+| Spike | 6 VU nền, thêm 138 VU trong 1 s tại giây 60, giữ 20 s | 300–600 ms | Đỉnh gấp 24 lần nền, giữ nguyên think-time để chỉ thay đổi số VU, chừa 70 s quan sát hồi phục. [Spike](Stress_Spike_Plans.md) |
+| Endurance | 32 VU, ramp-up 20 s, giữ 900 s | 1–2 s | Thấp hơn trần 144 VU để dành RAM cho giỏ và đơn tích lũy trong 15 phút. [Endurance](T05_Endurance.md) |
+
+### Hướng dẫn AI từng bước
+
+| Bước | Nội dung giao cho AI | Prompt |
+| --- | --- | --- |
+| 1 | Đọc đặc tả, lập bảng endpoint, kiểm FR-02 và smoke | [P-003](ai/PromptLog.md#p-003) |
+| 2 | Chọn tham số Load, thiết kế CSV, assertion, correlation, rồi pilot | [P-006](ai/PromptLog.md#p-006), [P-008](ai/PromptLog.md#p-008), [P-009](ai/PromptLog.md#p-009) |
+| 3 | Thiết kế Stress, Spike, quy trình reset, thăm dò và chọn lại mức tải | [P-011](ai/PromptLog.md#p-011), [P-012](ai/PromptLog.md#p-012) |
+| 4 | Chạy lần lượt ba kịch bản và đối chiếu JTL với SQLite | [P-019](ai/PromptLog.md#p-019), [P-027](ai/PromptLog.md#p-027), [P-033](ai/PromptLog.md#p-033) |
+| 5 | Thiết kế, pilot và chạy Endurance | [P-042](ai/PromptLog.md#p-042), [P-043](ai/PromptLog.md#p-043) |
+| 6 | Phân tích JTL ở chat riêng, tái tính và phản biện | [P-049](ai/PromptLog.md#p-049), [P-053](ai/PromptLog.md#p-053) |
+
+### Lỗi và thiếu sót của AI trong test plan
+
+| Bản AI đầu | Vì sao AI sai hoặc sót | Bản sửa |
+| --- | --- | --- |
+| Thread Group dùng `stopthread` khi sample lỗi. | Giới hạn của model. AI chưa tính hệ quả là số VU thực tế giảm dần khi có lỗi. | Start Next Thread Loop, pilot 09 xác nhận VU chạy tiếp sau lỗi. [P-008](ai/PromptLog.md#p-008) |
+| Đọc CSV bằng Groovy tự viết. | Prompt yêu cầu gán dòng CSV theo VU nhưng chưa nêu phải dùng CSV Data Set Config. | Ba CSV Data Set Config chuẩn. [P-008](ai/PromptLog.md#p-008) |
+| Mỗi VU giữ một tài khoản suốt lượt. | Chất lượng prompt. [P-006](ai/PromptLog.md#p-006) yêu cầu mỗi VU một tài khoản riêng, chưa tính lockout và giỏ tích lũy qua các vòng. | Một tài khoản cho mỗi vòng, không quay vòng, dừng khi EOF. [P-009](ai/PromptLog.md#p-009) |
+| Chọn Java 25 theo `jmeter -v`. Pilot thoát mã 0 nhưng JTL có 0 mẫu. | Giới hạn của model. AI kiểm mã thoát và phiên bản, chưa kiểm khả năng biên dịch Groovy lúc chạy. | Temurin 17, kiểm số mẫu trong JTL. [Pilot](Load_Plan.md) |
+| Stress trần 24 VU và Spike 3 → 18 VU, think-time 1–2 s. | AI ngoại suy từ tham số Load khi prompt chưa bắt buộc đo thăm dò. Ở 24 VU chỉ đạt khoảng 16 req/s. | Thăm dò tới 144 VU, chọn bậc theo số đo. [P-012](ai/PromptLog.md#p-012) |
+| Tắt Aggregate Report và Response Time Graph. | AI tối ưu bộ nhớ khi chạy CLI và bỏ qua yêu cầu ba report view của đề. | Bật listener, JTL bỏ body và header. [P-012](ai/PromptLog.md#p-012) |
+| Bộ 1.250 tài khoản không đủ cho Stress và Spike. | Đặc điểm endpoint. Login khóa theo tài khoản nên nhu cầu dòng tăng theo VU và think-time, AI chưa tính lại sau khi đổi tải. | Tính 6.984 và 2.868 dòng, mở rộng lên 7.500. [P-012](ai/PromptLog.md#p-012) |
+
+### Thiết kế và kiểm chứng từng bước
 
 T01 kiểm chứng năm endpoint trên bản sao backend `85af3ba` tại `http://127.0.0.1:3000`. Cả năm request chính và lượt tìm kiếm `Galaxy` đều trả HTTP 200. Đối chiếu code FR-02 với đặc tả cho thấy sai lệch về số lần đăng nhập sai và thời hạn khóa, đã tái hiện bằng runtime ngày 02/12/2026 (mục 2, Bug report). Smoke kiểm tra trạng thái khóa đặt sẵn, đăng nhập sau khi hết hạn và hai cách reset. [Môi trường và workflow](Environment.md) · [Bằng chứng smoke T01](evidence/t01-smoke.json)
 
