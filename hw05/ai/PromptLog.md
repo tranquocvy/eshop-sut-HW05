@@ -1063,7 +1063,7 @@ Computer use chụp được Task Manager, nhưng Windows chặn thao tác chuy�
 > Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã rút gọn đường dẫn tuyệt đối trên máy.
 
 ```text
-Computer use chụp được Task Manager và cửa sổ hiển thị đầu ra JMeter CLI. Hostname hiện tại là **`GOYOONJUNG`**, khớp với `Environment.md`. [Ảnh cấu hình dxdiag](../evidence/t04/hardware_dxdiag_20261118_152538Z.jpg)
+Computer use chụp được Task Manager và cửa sổ hiển thị đầu ra JMeter CLI. Hostname hiện tại là **`GOYOONJUNG`**, khớp với `Environment.md`. [Ảnh cấu hình dxdiag](https://github.com/tranquocvy/eshop-sut-HW05/blob/2d24076/hw05/evidence/t04/hardware_dxdiag_20261118_152538Z.jpg)
 
 Mình đã dừng **trước khi phát tải** vì Windows chặn computer use chuyển Task Manager sang tab **Details** để thấy PID của backend. Vỹ giúp mở tab **Details**, lọc `node.exe` và để cột **PID** hiển thị. Mình có thể tự chụp theo mốc tải sau khi tab đó sẵn sàng.
 
@@ -1941,7 +1941,7 @@ Mình sẽ rà lại JTL, dashboard, CSV tài nguyên, ảnh và thay đổi tro
 
 ### 1. Thiết lập và kết quả
 
-Đã dùng `git mv` đổi tên cả ba plan sang `20261119`, cập nhật tên trong JMX và các link hiện hành. Cấu hình tải giữ nguyên. JMeter 5.6.3 chạy CLI non-GUI với Temurin 17 và heap **384 MiB** trên máy **`GOYOONJUNG`**, cùng máy với Node và SQLite. [Ảnh dxdiag](../evidence/t04/hardware_dxdiag_20261118_152538Z.jpg)
+Đã dùng `git mv` đổi tên cả ba plan sang `20261119`, cập nhật tên trong JMX và các link hiện hành. Cấu hình tải giữ nguyên. JMeter 5.6.3 chạy CLI non-GUI với Temurin 17 và heap **384 MiB** trên máy **`GOYOONJUNG`**, cùng máy với Node và SQLite. [Ảnh dxdiag](https://github.com/tranquocvy/eshop-sut-HW05/blob/2d24076/hw05/evidence/t04/hardware_dxdiag_20261118_152538Z.jpg)
 
 Mỗi lượt dùng bản backend sạch từ `85af3ba` và SQLite mới. Trước khi phát tải, đã đối chiếu đúng tập tài khoản đăng ký từ CSV, **0 đơn**, **0 tài khoản có dấu khóa hoặc bộ đếm đăng nhập sai**, và `quick_check` trả `ok`.
 
