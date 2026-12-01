@@ -69,7 +69,7 @@ Tôi xác nhận repository công khai `tranquocvy/eshop-sut-HW05` và nguồn S
 | Họ tên sinh viên | TRẦN QUỐC VỸ |
 | MSSV | 23120410 |
 | Lớp / Khóa | 23_3 |
-| Ngày ký | |
+| Ngày ký | 02/12/2026 |
 | Chữ ký | Trần Quốc Vỹ |
 
 ## Tham khảo
