@@ -80,5 +80,5 @@ Phần cam đoan nằm trong [Biểu mẫu Khai báo Sử dụng AI](AI_Disclosu
 | --- | --- |
 | Họ tên sinh viên | Trần Quốc Vỹ |
 | MSSV | 23120410 |
-| Ngày xác nhận | |
+| Ngày xác nhận | 02/12/2026 |
 | Chữ ký | Trần Quốc Vỹ |
