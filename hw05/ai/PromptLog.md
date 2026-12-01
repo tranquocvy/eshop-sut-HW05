@@ -3439,3 +3439,303 @@ T07B mình duyệt. Làm bước chốt:\
 ```text
 Mình sẽ dùng skill `course-ai-log` để trích các lượt T07B từ lịch sử chat, cập nhật Audit và ghi rõ trong Report rằng Agent Skill được xây sau các lượt đo T04/T05. Sau khi kiểm các liên kết và bằng chứng, mình sẽ commit và push.
 ```
+
+#### Phản hồi 2 — 16:19:05 19/11/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Đã ẩn email hoặc rút gọn đường dẫn trên máy.
+
+```text
+Đã chốt T07B và push lên `origin/main`. Commit `2d24076b3b0dd4cb20a8769decaf10e9b62ce593`. Working tree sạch. [Commit trên GitHub](https://github.com/tranquocvy/eshop-sut-HW05/commit/2d24076b3b0dd4cb20a8769decaf10e9b62ce593)
+
+Commit gồm Agent Skill, bằng chứng smoke và hồ sơ AI. Prompt Log đã thêm P-057 đến P-059. Audit có **27 artifact**, gồm **13 VALID** và **14 INCOMPLETE**. GitCommitLog đã cập nhật theo quy ước.
+
+Report ghi rõ skill được xây sau T04/T05 và đã kiểm chứng bằng smoke local. Stress, Spike và Endurance mới được đối chiếu qua JTL lưu sẵn. Baseline năm lượt, CI và khả năng tự nhận diện skill ở chat mới vẫn chưa được kiểm. Ô link video trong README để trống cho Vỹ điền. [Report](HW05/eshop-sut-HW05/hw05/Report.md) · [README](HW05/eshop-sut-HW05/hw05/README.md)
+```
+
+## P-060
+
+- Timestamp: 01:59:21 29/11/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Mình cần viết lại hoàn toàn tài liệu quay demo, vì DEMO.md cũ khó dùng. Mục tiêu: mình đọc từng dòng, làm theo từng dòng là xong video, không phải tự nghĩ gì. Chưa commit ngay, làm xong báo mình xem trước.\
+\
+Phạm vi: hai video theo đề HW05.\
+\- Video 1 (Task 1): ≥6 phút, YouTube unlisted, thuyết minh tiếng Việt, công cụ chạy test và Task Manager (Details) trong cùng khung hình. Chạy live Load, Stress, Spike (dùng đúng plan và tham số đã nộp, tính tổng thời lượng thực từ plan, đảm bảo ≥6 phút kể cả phần nói). Endurance 15 phút không chạy live: chiếu bằng chứng T05 (screenshot, CSV tài nguyên, dashboard) và nói rõ vì sao. Có đoạn hardware (dxdiag hoặc bảng thông số) và đoạn mở HTML report cùng listener của từng scenario.\
+\- Video 2 (Agent Skill): khoảng 6 phút, trình bày từ đầu đến cuối skill trên trọn một luồng EShop, dựa trên skill đã commit và lượt smoke đã có.\
+\
+Hãy tạo thư mục hw05/demo/ gồm: Video1_Task1_Runbook.md, Video2_Skill_Runbook.md, và README ngắn nói thứ tự đọc.\
+\
+Mỗi runbook phải có:\
+1\. Phần "Chuẩn bị trước khi bấm quay": checklist tick được, gồm phần mềm cần cài và mở sẵn, cửa sổ nào đặt ở đâu trên màn hình (terminal bên trái, Task Manager Details bên phải, cột cần hiện, lọc đúng tiến trình), độ phân giải và font to đủ đọc, tắt thông báo, cách quay màn hình và thu mic, hostname hiển thị thế nào, thư mục làm việc, cổng 3000 phải trống, dọn trạng thái lockout và dữ liệu cũ, kiểm thử micro một lần.\
+2\. Các bước đánh số. Mỗi bước có đúng 4 mục: [THỜI GIAN] mốc phút giây dự kiến; [LÀM] đúng một lệnh hoặc một thao tác để dán (không khối dài, lệnh phức tạp thì gói vào script ngắn đặt trong hw05/demo/ để mình chỉ gõ một dòng); [NÓI] lời thuyết minh tiếng Việt đầy đủ câu, ngôi thứ nhất ("mình"), đúng độ dài theo mốc thời gian; [PHẢI THẤY] kết quả đúng trên màn hình, kèm số liệu mong đợi.\
+3\. Mục "Nếu lỗi": ít nhất cổng 3000 bận, JMeter báo lỗi heap hoặc Java sai bản, tài khoản bị khóa, hết tài khoản trong CSV, Task Manager không hiện cột. Ghi cách xử lý và cách cắt ghép khi quay lại đoạn lỗi.\
+4\. Mục "Sau khi quay": tắt tiến trình Node, kiểm video đủ thời lượng, thấy được tool và monitor cùng khung, nghe rõ tiếng, đăng unlisted, dán link vào README.md và Report.md ở chỗ đã để trống, ghi số liệu video vào ai/PromptLog nếu cần.\
+\
+Ràng buộc:\
+\- Mọi script mới ghi kết quả vào ../.runtime/demo (ngoài Git), không sửa bằng chứng đã nộp trong hw05/evidence hoặc hw05/results.\
+\- Số liệu trong lời nói phải lấy từ file thật trong repo, không bịa; chỗ nào phải đợi kết quả lúc quay thì viết "đọc số trên màn hình" kèm khoảng hợp lệ.\
+\- Nội dung không nói quá: nhắc đúng các giới hạn đã khai trong Report (Load chỉ 6 VU, 144 VU là giới hạn theo RAM, JMeter và SUT chung máy, skill được rút ra sau khi chạy).\
+\- Bắt buộc tự diễn tập: chạy thử toàn bộ các lệnh theo đúng thứ tự runbook trong môi trường thật, sửa runbook theo kết quả, rồi báo lại chỗ nào đã chạy thật, chỗ nào chưa.\
+\- Xoá hoặc thay DEMO.md cũ trong skill bằng một dòng trỏ sang hw05/demo/.\
+Báo cho mình danh sách file đã tạo, tổng thời lượng dự kiến của từng video, và những gì mình bắt buộc tự làm tay (mở Task Manager, ghi hình).
+```
+
+### Output
+
+#### Phản hồi 1 — 01:59:33 29/11/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ đọc lại các plan và bằng chứng đã nộp, rồi viết hai runbook với lệnh một dòng và lời thoại theo mốc. Mình sẽ diễn tập các lệnh trên backend local, lưu kết quả ngoài Git và dừng cho Vỹ xem trước.
+```
+
+## P-061
+
+- Timestamp: 02:00:10 29/11/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_4728cf6239be40e6bfcb143355284180\",0]","question":"Mình đo được khoảng 1.076 MiB RAM khả dụng, thấp hơn ngưỡng dừng 1.536 MiB của T04. Vỹ giải phóng RAM lên khoảng 3 GiB để mình diễn tập đủ Load, Stress, Spike với đúng tham số đã nộp nhé? Mình tiếp tục viết runbook trong lúc chờ.","answer":"Mình sẽ giải phóng RAM"}]
+</send_user_message_question_reply>
+```
+
+### Output
+
+#### Phản hồi 1 — 02:04:35 29/11/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Ba plan cộng lại đúng **7 phút phát tải** theo cấu hình: Load 150 giây, Stress 120 giây và Spike 150 giây. Lượt Load diễn tập đã bắt đầu với đúng JMX và 1.250 tài khoản. Mình sẽ dùng skill Computer Use để kiểm tra các cửa sổ dashboard và listener sau khi tải kết thúc.
+```
+
+## P-062
+
+- Timestamp: 02:12:01 29/11/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_313ad9efd4324ec1bd60001f07bd8f91\",0]","question":"Load đã chạy đủ 150 giây, nhưng sau khi đóng dashboard và listener, máy vẫn chỉ còn khoảng 1,1 GiB RAM. Để chạy Stress và Spike đúng trần 144 VU với ngưỡng bảo vệ T04, Vỹ đóng thêm ứng dụng hoặc tab nặng giúp mình đến khi Available trong Task Manager > Performance > Memory còn khoảng 3 GiB nhé.","answer":"Mình sẽ đóng thêm"}]
+</send_user_message_question_reply>
+```
+
+### Output
+
+#### Phản hồi 1 — 02:15:04 29/11/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Load diễn tập có 538 sample, 0 lỗi và 105 đơn khớp SQLite. Mình đã kiểm cả HTML và Summary Report trên màn hình. JMeter chỉ nạp dữ liệu sau khi nhấn Enter trong ô Filename, nên mình đã thêm đúng thao tác đó vào runbook. Stress đã bắt đầu sau khi RAM tăng trở lại.
+```
+
+#### Phản hồi 2 — 02:17:07 29/11/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Đã ẩn email hoặc rút gọn đường dẫn trên máy.
+
+```text
+Hai runbook đã sẵn sàng để Vỹ xem trước. **Chưa commit.**
+
+| File đã tạo | Nội dung |
+| --- | --- |
+| [Video1_Task1_Runbook.md](HW05/eshop-sut-HW05/hw05/demo/Video1_Task1_Runbook.md) | **15:26** dự kiến. Ba plan có đúng **7:00 phát tải** theo cấu hình: Load 150 s, Stress 120 s, Spike 150 s. Phần Endurance dùng ảnh, CSV và dashboard T05. |
+| [Video2_Skill_Runbook.md](HW05/eshop-sut-HW05/hw05/demo/Video2_Skill_Runbook.md) | **06:25** dự kiến. Có prompt gọi skill, đoạn đọc smoke đã nộp, lệnh chạy smoke mới và lời giải thích kết quả baseline. |
+| [README.md](HW05/eshop-sut-HW05/hw05/demo/README.md) | Thứ tự đọc, quay và điền link. |
+| [demo.py](HW05/eshop-sut-HW05/hw05/demo/demo.py) | Gói các thao tác thành lệnh một dòng. Kết quả diễn tập nằm trong `../.runtime/demo`. |
+
+`DEMO.md` cũ đã được thay bằng một dòng dẫn sang runbook. README và Report của bài đã có hai ô trống để điền link video.
+
+**Diễn tập đã chạy thật:** Load đủ 150 giây, **538 sample, 0 lỗi, 105 đơn khớp SQLite**. Stress đủ 120 giây, đạt **144 VU, 20.091 sample, 0 lỗi, 3.960 đơn khớp SQLite**. Mình đã kiểm HTML và Summary Report của Load trên màn hình, đồng thời chạy lại analyzer trên JTL smoke đã nộp và tái tạo đúng **35 sample**.
+
+Vỹ đã dừng Computer Use bằng **Esc** khi mình mở dashboard Stress. Vì vậy, **diễn tập toàn bộ chưa hoàn tất**: Aggregate Report của Stress, lượt Spike và các đoạn sau đó, cùng smoke mới của Video 2 vẫn cần kiểm.
+
+**Vỹ cần tự làm:** bố trí Task Manager Details và lọc PID từng lượt, thử mic, quay và thuyết minh bằng giọng mình, gửi prompt ở đoạn Agent Skill, rồi xem lại, đăng YouTube unlisted và điền hai link.
+```
+
+## P-063
+
+- Timestamp: 02:24:05 29/11/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+mấy cái WSL / hyper v host compute service là bạn mở đúng không?
+```
+
+### Output
+
+#### Phản hồi 1 — 02:24:19 29/11/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Không. Các lệnh diễn tập mình chạy dùng PowerShell, Python, Node và JMeter trực tiếp trên Windows. Mình không chạy lệnh khởi động WSL hay Hyper‑V Host Compute Service.
+
+Khi kiểm tra RAM, mình thấy `vmmemWSL` đã chạy và dùng khoảng 2,1 GiB. Mình chưa xác định ứng dụng nào đã khởi động nó.
+```
+
+## P-064
+
+- Timestamp: 23:15:18 01/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Dùng skill eshop-perf-testing tại hw05/skills/eshop-perf-testing/SKILL.md. Đọc file này và hai file references. Chạy một smoke trên EShop loopback: 2 VU, ramp 5 giây, tổng 30 giây qua login, search, product detail, add to cart, checkout. Dựng backend và SQLite mới, tính đủ tài khoản, dùng đúng script của skill và lưu kết quả vào một thư mục mới dưới ../.runtime/demo. Trước mỗi bước, in ra một dòng "Bước N: \<việc sắp làm>" rồi mới làm, và sau mỗi bước in một dòng kết quả. Ngay khi backend lên, in PID của node.exe, rồi chờ 20 giây trước khi phát tải để mình lọc Task Manager theo PID. Cuối cùng báo số sample, RPS, p95 từng label, lỗi, số order khớp SQLite và kết quả so baseline.
+```
+
+### Output
+
+#### Phản hồi 1 — 23:15:20 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Bước 1: Đọc skill `eshop-perf-testing`, hai file tham chiếu và kiểm tra đường dẫn workspace.
+```
+
+#### Phản hồi 2 — 23:15:56 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 1: Đã đọc skill và hai file tham chiếu trong repo `HW05/eshop-sut-HW05`. Theo công thức của skill, smoke này cần 16 tài khoản.
+
+Bước 2: Kiểm tra revision backend, JMX, công cụ và baseline hiện có.
+```
+
+#### Phản hồi 3 — 23:17:03 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 2: Cổng `127.0.0.1:3000` đang trống, RAM khả dụng là 4.015 MiB, Temurin 17 và JMeter 5.6.3 đã sẵn sàng. Mốc T04 hiện có dùng cấu hình 6 VU trong 150 giây.
+
+Bước 3: Tạo thư mục lượt chạy mới và dựng bản sao backend từ revision `85af3ba`.
+```
+
+#### Phản hồi 4 — 23:17:21 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 3: Đã dựng backend trong thư mục mới `Smoke-20261201-231713-197659`, xác minh dependency khớp lockfile và xác nhận chưa có file SQLite.
+
+Bước 4: Khởi động Node trên loopback và lấy PID ngay khi API sẵn sàng.
+```
+
+#### Phản hồi 5 — 23:17:44 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 4: `node.exe` đang phục vụ tại `127.0.0.1:3000`. **PID 1592**.
+
+Bước 5: Chờ 20 giây để bạn lọc Task Manager theo PID 1592.
+```
+
+#### Phản hồi 6 — 23:18:07 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 5: Đã chờ đủ 20 giây. Chưa phát tải JMeter.
+
+Bước 6: Kiểm tra SQLite mới, cấp 16 tài khoản bằng script provision và xác minh fixture.
+```
+
+#### Phản hồi 7 — 23:18:48 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 6: Đã cấp 16 tài khoản và đối chiếu ID với SQLite. Cả 5 sản phẩm fixture đều khớp, chưa có đơn hay tài khoản bị khóa, và `quick_check` trả `ok`.
+
+Bước 7: Chạy `run_profile.ps1` với 2 VU, ramp 5 giây và tổng 30 giây, đồng thời theo dõi tài nguyên và lỗi.
+```
+
+#### Phản hồi 8 — 23:20:01 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 7: JMeter hoàn tất với đỉnh 2 VU, ghi 35 HTTP sample, 0 lỗi và xuất dashboard.
+
+Bước 8: Tính RPS và p95 bằng `analyze_jtl.py`, rồi đối chiếu với dashboard và từng đơn trong SQLite.
+```
+
+#### Phản hồi 9 — 23:20:22 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 8: Dashboard khớp với số liệu tính từ JTL ở cả 5 label. Cả 6 checkout đều khớp `order_id` và `user_id` trong SQLite. Toàn bộ 35 sample trả HTTP 200.
+
+Bước 9: Chạy `compare_baseline.py` với mốc T04 hiện có và lưu kết quả so sánh.
+```
+
+#### Phản hồi 10 — 23:20:30 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 9: Comparator trả `WARN` (exit 2) vì chỉ có một lượt smoke và cấu hình khác mốc T04.
+
+Bước 10: Dừng tiến trình Node của lượt smoke và kiểm tra các tệp kết quả đã lưu.
+```
+
+#### Phản hồi 11 — 23:20:47 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Kết quả bước 10: Đã dừng `node.exe` PID 1592 và xác minh 12 tệp kết quả có dữ liệu.
+```
+
+#### Phản hồi 12 — 23:20:54 01/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Đã ẩn email hoặc rút gọn đường dẫn trên máy.
+
+```text
+### Smoke EShop
+
+Đã chạy một lượt trên `127.0.0.1:3000` với **2 VU, ramp 5 giây, tổng 30 giây**, backend revision `85af3ba`, SQLite mới và 16 tài khoản thử. `node.exe` PID **1592** đã dừng sau khi kiểm tra.
+
+Toàn lượt ghi **35 sample, 1,32 RPS, p95 17 ms và 0 lỗi**. Cả 35 phản hồi đều là HTTP 200, và CSV tài khoản không cạn trong lượt chạy. Số liệu khớp dashboard JMeter.
+
+| Label | Sample | p95 |
+|---|---:|---:|
+| 01 Login | 8 | 41 ms |
+| 02 Search products | 8 | 4 ms |
+| 03 Product detail | 7 | 3 ms |
+| 04 Add to cart | 6 | 4 ms |
+| 05 Checkout | 6 | 11 ms |
+
+### Đối chiếu SQLite
+
+**6/6 checkout** khớp `order_id` và `user_id`. SQLite có đúng 6 đơn, tất cả ở trạng thái `pending`, và `quick_check` trả `ok`.
+
+### So baseline
+
+**WARN (exit 2).** Comparator cần 3 lượt độc lập và mốc cùng cấu hình. Lượt này có 1 smoke, còn mốc T04 dùng 6 VU trong 150 giây. Kết quả chưa đủ để kết luận hồi quy p95.
+
+Kết quả đã lưu dưới `../.runtime/demo/Smoke-20261201-231713-197659`. [JTL](HW05/.runtime/demo/Smoke-20261201-231713-197659/results/run.jtl) · [Dashboard](HW05/.runtime/demo/Smoke-20261201-231713-197659/results/dashboard/index.html) · [Phân tích](HW05/.runtime/demo/Smoke-20261201-231713-197659/analysis.txt) · [Đối chiếu SQLite](HW05/.runtime/demo/Smoke-20261201-231713-197659/verification.json) · [Kết quả so baseline](HW05/.runtime/demo/Smoke-20261201-231713-197659/baseline-check.txt)
+```
