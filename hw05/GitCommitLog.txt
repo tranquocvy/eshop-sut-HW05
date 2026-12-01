@@ -1,45 +1,78 @@
-HW05 - Git commit log
+HW05 - Git commit log (git log, commits before this file was exported)
 
-EShop upstream baseline (SHA, author date, subject)
-85af3ba875c88283615e22cb108f13e2fccaf0e9
-2026-05-15T08:30:35+07:00
-first upload
+0b8023b482b07cf8c7bc01450cef215cc372e5a1
+2026-12-02T00:13:28+07:00
+docs(hw05): complete AI audit, disclosure and critique draft
 
-HW05 commits after the baseline
-a2a1b002799204cd17b875732e4f26874b661708
-2026-11-18T14:00:43+07:00
-docs(hw05): set up performance testing workspace
+e581afc56d2af1cc7b157fe211b15deb1ffd0bcc
+2026-12-02T00:13:27+07:00
+docs(hw05): complete report, summary and video links
 
-f06edcde2fe138f2beb00c1a8a0b79bbf1b1fd03
-2026-11-18T15:28:02+07:00
-docs(hw05): record workflow and smoke test environment
+8a32920b832163a45bc4ba73ea0cf3730c24459f
+2026-12-02T00:13:27+07:00
+test(hw05): add skill demo run evidence
 
-d14eaad06a510657c90de816ea1348e1176bc958
-2026-11-18T16:39:53+07:00
-test(hw05): add data-driven load plan
+38a1b478e8a5932cc7f79d74c1ca281c037a15a5
+2026-12-02T00:13:26+07:00
+test(hw05): reproduce FR-02 lockout deviation
 
-23e4bc8412e3a113ba199b6575418e2eb66a454e
-2026-11-18T22:14:31+07:00
-test(hw05): calibrate stress and spike plans
+f68c64def84e9b2398792abcf609ed4ca8966d4b
+2026-12-02T00:13:26+07:00
+test(hw05): add listener report views
 
-de1a3afee073858442702cc6a111180e91bad4f0
-2026-11-19T02:13:20+07:00
-test(hw05): record t04 performance runs
+fbc5ff94a3d02de49ab1d498302f0350b1b9c696
+2026-12-02T00:13:26+07:00
+docs(hw05): add demo runbooks and helper
 
-598484935427df6c698f95d84aa35812a1f26c67
-2026-11-19T02:21:02+07:00
-docs(hw05): streamline ai audit and prompt log
+9d845db5be2b4c0b09179baf1df7298b069a94ed
+2026-12-02T00:13:25+07:00
+test(hw05): replace hardware screenshot
 
-f1a97ff2144639282f98f58bf08c28631aa66216
-2026-11-19T13:06:52+07:00
-test(hw05): record endurance run
-
-4f9c4dbcb3ad31fa356260555d220d588d369efb
-2026-11-19T15:02:09+07:00
-docs(hw05): record ai log analysis
+2d24076b3b0dd4cb20a8769decaf10e9b62ce593
+2026-11-19T16:18:53+07:00
+test(hw05): add EShop performance testing skill
 
 465e75c0e5096d23b9aa036ec6b2872499f084ef
 2026-11-19T15:59:10+07:00
 docs(hw05): propose continuous performance testing
 
-Lịch sử đến T07A, trước commit T07B. Xuất đầy đủ từ Git ở T08.
+4f9c4dbcb3ad31fa356260555d220d588d369efb
+2026-11-19T15:02:09+07:00
+docs(hw05): record ai log analysis
+
+f1a97ff2144639282f98f58bf08c28631aa66216
+2026-11-19T13:06:52+07:00
+test(hw05): record endurance run
+
+598484935427df6c698f95d84aa35812a1f26c67
+2026-11-19T02:21:02+07:00
+docs(hw05): streamline ai audit and prompt log
+
+de1a3afee073858442702cc6a111180e91bad4f0
+2026-11-19T02:13:20+07:00
+test(hw05): record t04 performance runs
+
+23e4bc8412e3a113ba199b6575418e2eb66a454e
+2026-11-18T22:14:31+07:00
+test(hw05): calibrate stress and spike plans
+
+d14eaad06a510657c90de816ea1348e1176bc958
+2026-11-18T16:39:53+07:00
+test(hw05): add data-driven load plan
+
+f06edcde2fe138f2beb00c1a8a0b79bbf1b1fd03
+2026-11-18T15:28:02+07:00
+docs(hw05): record workflow and smoke test environment
+
+a2a1b002799204cd17b875732e4f26874b661708
+2026-11-18T14:00:43+07:00
+docs(hw05): set up performance testing workspace
+
+85af3ba875c88283615e22cb108f13e2fccaf0e9
+2026-05-15T08:30:35+07:00
+first upload
+
+2f9bf2bab45855abf211377a5d5eba10031649e3
+2026-05-15T08:27:44+07:00
+Initial commit
+

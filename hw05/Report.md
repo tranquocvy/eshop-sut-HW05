@@ -77,7 +77,7 @@ Mỗi plan dùng một listener riêng. Ba ảnh dưới đây kết xuất từ
 
 ### Bug report
 
-Tái hiện FR-02 trên backend `85af3ba` mới khởi động với SQLite sạch. Mỗi lần nhập sai tăng `login_attempts` thêm 2. Sau lần sai thứ hai, mật khẩu đúng trả 403. Ở giây 36 và 179 vẫn trả 403, đến giây 183 trả 200. Đặc tả yêu cầu tăng 1, khóa từ lần sai thứ ba và khóa 30 giây. Sai lệch này ảnh hưởng thiết kế tải, vì mọi fixture nhập sai hai lần sẽ bị loại khỏi lượt đo trong 180 giây. Plan cấp một tài khoản cho mỗi vòng để tránh trạng thái đó. [Bug report](evidence/issue/FR02_Issue.md) · [Dữ liệu](evidence/issue/fr02-repro.json) · [Script](evidence/issue/fr02_repro.py)
+Tái hiện FR-02 trên backend `85af3ba` mới khởi động với SQLite sạch. Mỗi lần nhập sai tăng `login_attempts` thêm 2. Sau lần sai thứ hai, mật khẩu đúng trả 403. Ở giây 36 và 179 vẫn trả 403, đến giây 183 trả 200. Đặc tả yêu cầu tăng 1, khóa từ lần sai thứ ba và khóa 30 giây. Sai lệch này ảnh hưởng thiết kế tải, vì mọi fixture nhập sai hai lần sẽ bị loại khỏi lượt đo trong 180 giây. Plan cấp một tài khoản cho mỗi vòng để tránh trạng thái đó. [GitHub Issue 1](https://github.com/tranquocvy/eshop-sut-HW05/issues/1) · [Ảnh trang Issue](evidence/issue/GitHub_Issue_1.png) · [Bug report](evidence/issue/FR02_Issue.md) · [Dữ liệu](evidence/issue/fr02-repro.json) · [Script](evidence/issue/fr02_repro.py)
 
 ![Terminal tái hiện FR-02](evidence/issue/fr02_repro_terminal.png)
 

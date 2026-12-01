@@ -1,6 +1,6 @@
 # [FR-02] Tài khoản bị khóa sau 2 lần đăng nhập sai và khóa 180 giây
 
-**Loại:** functional bug · **Mức độ:** High · **SUT:** EShop backend `85af3ba`, Node.js, SQLite, `http://127.0.0.1:3000`
+**Issue:** [tranquocvy/eshop-sut-HW05, Issue 1](https://github.com/tranquocvy/eshop-sut-HW05/issues/1) · **Loại:** functional bug · **Mức độ:** High · **SUT:** EShop backend `85af3ba`, Node.js, SQLite, `http://127.0.0.1:3000`
 
 ## Các bước tái hiện
 
